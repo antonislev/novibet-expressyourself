@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ExpressYourself.Api/ExpressYourself.Api.csproj" />
+    <Project Path="src/ExpressYourself.Application/ExpressYourself.Application.csproj" />
+    <Project Path="src/ExpressYourself.Domain/ExpressYourself.Domain.csproj" />
+    <Project Path="src/ExpressYourself.Infrastructure/ExpressYourself.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ExpressYourself.Api.IntegrationTests/ExpressYourself.Api.IntegrationTests.csproj" />
+    <Project Path="tests/ExpressYourself.Application.UnitTests/ExpressYourself.Application.UnitTests.csproj" />
+    <Project Path="tests/ExpressYourself.Domain.UnitTests/ExpressYourself.Domain.UnitTests.csproj" />
+    <Project Path="tests/ExpressYourself.Infrastructure.UnitTests/ExpressYourself.Infrastructure.UnitTests.csproj" />
+  </Folder>
+</Solution>
