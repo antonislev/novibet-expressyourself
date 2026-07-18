@@ -1,4 +1,5 @@
 ﻿
+using ExpressYourself.Domain.Exceptions.CountryExceptions;
 using ExpressYourself.Domain.Exceptions.IpExceptions;
 using System.Net;
 using System.Net.Sockets;
@@ -52,7 +53,7 @@ namespace ExpressYourself.Domain
             code = code.Trim().ToUpper();
 
             if (code.Length != 2)
-                throw new InvalidTwoLetterCodeException(code);
+                throw new InvalidTwoLetterCodeException();
 
             return code;
         }
