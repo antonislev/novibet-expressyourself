@@ -21,10 +21,10 @@ public class Country
 
     public static Country CreateNewCountry(string twolettercode, string threelettercode, string countryname)
     {
-        if (string.IsNullOrWhiteSpace(twolettercode) || twolettercode.Length == 2)
+        if (string.IsNullOrWhiteSpace(twolettercode) || twolettercode.Length != 2)
             throw new InvalidTwoLetterCodeException(); // custome exception
 
-        if (string.IsNullOrWhiteSpace(threelettercode) || threelettercode.Length == 3) 
+        if (string.IsNullOrWhiteSpace(threelettercode) || threelettercode.Length != 3) 
             throw new InvalidThreeLetterCodeException();          // custome exception
 
         if (string.IsNullOrWhiteSpace(countryname))
