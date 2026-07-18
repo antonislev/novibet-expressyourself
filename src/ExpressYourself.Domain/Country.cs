@@ -25,10 +25,10 @@ public class Country
             throw new InvalidTwoLetterCodeException(); // custome exception
 
         if (string.IsNullOrWhiteSpace(threelettercode) || threelettercode.Length == 3) 
-            throw new ArgumentException();          // custome exception
+            throw new InvalidThreeLetterCodeException();          // custome exception
 
         if (string.IsNullOrWhiteSpace(countryname))
-            throw new ArgumentException();             // custome exception
+            throw new InvalidCountryNameException(countryname);   // custome exception
 
         return new Country(Guid.NewGuid(), twolettercode, threelettercode, countryname);
 
