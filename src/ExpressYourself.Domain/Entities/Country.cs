@@ -4,12 +4,12 @@ using ExpressYourself.Domain.Values;
 namespace ExpressYourself.Domain.Entities;
 public class Country
 {
-    public CountryTowLetterCode TwoLetterCode { get; } // primary key
+    public CountryTwoLetterCode TwoLetterCode { get; } // primary key
     public CountryThreeLetterCode ThreeLetterCode { get; }
     public string CountryName { get; } = null!;
     public DateTime? IpLastUpdatedAt { get; }
 
-    private Country(CountryTowLetterCode twolettercode,  CountryThreeLetterCode threelettercode, string countryname) // constructor
+    private Country(CountryTwoLetterCode twolettercode,  CountryThreeLetterCode threelettercode, string countryname) // constructor
     {
         TwoLetterCode = twolettercode;
         ThreeLetterCode = threelettercode;
@@ -22,7 +22,7 @@ public class Country
         if (string.IsNullOrWhiteSpace(countryname))
             throw new  InvalidCountryNameException(countryname);
 
-        var twoLetterCode = CountryTowLetterCode.Create(twolettercode);
+        var twoLetterCode = CountryTwoLetterCode.Create(twolettercode);
         var threeLetterCode = CountryThreeLetterCode.Create(threelettercode);
 
         string countryName = countryname.Trim().ToUpperInvariant();

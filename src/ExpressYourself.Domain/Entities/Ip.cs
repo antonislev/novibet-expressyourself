@@ -10,15 +10,15 @@ namespace ExpressYourself.Domain.Entities
     public class Ip
     {
         public string Address { get; } //primary key
-        public CountryTowLetterCode? CountryTwoLetterCode { get; private set; } //fk apo country *could be null*
+        public CountryTwoLetterCode? CountryTwoLetterCode { get; private set; } //fk apo country *could be null*
       
-        private Ip(string address, CountryTowLetterCode? countrytwolettercode) // constructor
+        private Ip(string address, CountryTwoLetterCode? countrytwolettercode) // constructor
         {
             Address = address;
             CountryTwoLetterCode = countrytwolettercode;
         }
 
-        public static Ip CreateNewIp(string address, CountryTowLetterCode? countrytwolettercode)
+        public static Ip CreateNewIp(string address, CountryTwoLetterCode? countrytwolettercode)
         {
 
             if (!IsValidIpv4Address(address))
@@ -28,7 +28,7 @@ namespace ExpressYourself.Domain.Entities
 
         }
 
-        public void UpdateCountry(CountryTowLetterCode? newCountry)
+        public void UpdateCountry(CountryTwoLetterCode? newCountry)
         {
             CountryTwoLetterCode = newCountry; // input au => AU
         }

@@ -13,7 +13,7 @@ public class IpTests
     {
         // Arrange
         var expectedAddress = "192.168.1.1";
-        var expectedCountryCode = CountryTowLetterCode.Create("GR");
+        var expectedCountryCode = CountryTwoLetterCode.Create("GR");
 
         // Act
         var ip = Ip.CreateNewIp("192.168.1.1", expectedCountryCode);
@@ -60,7 +60,7 @@ public class IpTests
     public void UpdateCountry_WithNull_ClearsCountry()
     {
         // Arrange
-        var ip = Ip.CreateNewIp("192.168.1.1", CountryTowLetterCode.Create("GR"));
+        var ip = Ip.CreateNewIp("192.168.1.1", CountryTwoLetterCode.Create("GR"));
 
         // Act
         ip.UpdateCountry(null);
