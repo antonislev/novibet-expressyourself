@@ -25,9 +25,6 @@ namespace ExpressYourself.Domain
             if (!IsValidIpv4Address(address))
                 throw new InvalidIpAddressException(address); // χρησιμοποιουμε την helper method IsValidIPV4Address που υλοποιήσαμε;
 
-            if (string.IsNullOrWhiteSpace(countrytwolettercode) || countrytwolettercode.Length != 2) // τσεκαρουμε αν ειναι σωστο το countrytwoletter code stirng length input
-                throw new InvalidTwoLetterCodeException(countrytwolettercode);
-
             countrytwolettercode = NormalizeAndValidateCountryCode(countrytwolettercode);
 
             return new Ip(address, countrytwolettercode, Date());

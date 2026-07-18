@@ -19,7 +19,7 @@ public class Country
     {
         twolettercode = twolettercode.Trim().ToUpper(); // gr => GR
         threelettercode = threelettercode.Trim().ToUpper();
-        countryname = countryname.Trim().ToUpper();
+        countryname = countryname.Trim().ToUpperInvariant();
 
         if (string.IsNullOrWhiteSpace(twolettercode) || twolettercode.Length != 2)
             throw new InvalidTwoLetterCodeException(); // custome exception
