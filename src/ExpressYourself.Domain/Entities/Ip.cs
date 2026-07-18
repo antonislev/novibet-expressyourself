@@ -1,0 +1,44 @@
+﻿using ExpressYourself.Domain.Exceptions.IpExceptions;
+using ExpressYourself.Domain.Values;
+
+using System.Diagnostics.CodeAnalysis;
+using System.Net;
+using System.Net.Sockets;
+
+namespace ExpressYourself.Domain.Entities
+{
+    public class Ip
+    {
+        public string Address { get; } //primary key
+        public CountryTowLetterCode? CountryTwoLetterCode { get; private set; } //fk apo country *could be null*
+      
+        private Ip(string address, CountryTowLetterCode? countrytwolettercode) // constructor
+        {
+            Address = address;
+            CountryTwoLetterCode = countrytwolettercode;
+        }
+
+        public static Ip CreateNewIp(string address, CountryTowLetterCode? countrytwolettercode)
+        {
+
+            if (!IsValidIpv4Address(address))
+                throw new InvalidIpAddressException(address);
+
+            return new Ip(address, countrytwolettercode);
+
+        }
+
+        public void UpdateCountry(CountryTowLetterCode? newCountry)
+        {
+            CountryTwoLetterCode = newCountry; // input au => AU
+        }
+
+        private static bool IsValidIpv4Address(string? address)
+        {
+            if (string.IsNullOrWhiteSpace(address))
+                return false;
+
+            return IPAddress.TryParse(address, out var ipv4) && ipv4.AddressFamily == AddressFamily.InterNetwork && ipv4.ToString() == address;
+        }
+    }
+}
