@@ -29,18 +29,18 @@ namespace ExpressYourself.Domain
 
             countrytwolettercode = NormalizeAndValidateCountryCode(countrytwolettercode);
 
-            return new Ip(address!, countrytwolettercode!, Date());
+            return new Ip(address, countrytwolettercode, Date());
 
         }
 
         public void UpdateCountry(string? newCountry)
         {
 
-            CountryTwoLetterCode = NormalizeAndValidateCountryCode(newCountry)!; // input au => AU
+            CountryTwoLetterCode = NormalizeAndValidateCountryCode(newCountry); // input au => AU
             LastUpdatedAt = Date();
         }
 
-        private static bool IsValidIpv4Address(string? address)
+        private static bool IsValidIpv4Address([NotNullWhen(true)] string? address)
         {
             if (string.IsNullOrWhiteSpace(address))
                 return false;
@@ -49,10 +49,10 @@ namespace ExpressYourself.Domain
         }
 
 
-        private static string? NormalizeAndValidateCountryCode([NotNullWhen(true)] string? code) // [NotNullWhen(true)] εγγυαται πως το code που θα λαβει δεν θα ειναι τυπου null 
+        private static string? NormalizeAndValidateCountryCode(string? code)
         {
             if (string.IsNullOrWhiteSpace(code))
-                throw new InvalidTwoLetterCodeException();
+                return null;
 
             code = code.Trim().ToUpper();
 
