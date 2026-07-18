@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ExpressYourself.Application\ExpressYourself.Application.csproj" />
+    <ProjectReference Include="..\ExpressYourself.Domain\ExpressYourself.Domain.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
