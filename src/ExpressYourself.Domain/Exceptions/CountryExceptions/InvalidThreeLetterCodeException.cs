@@ -1,4 +1,4 @@
-﻿namespace ExpressYourself.Domain.Exceptions
+﻿namespace ExpressYourself.Domain.Exceptions.CountryExceptions
 {
     public sealed class InvalidThreeLetterCodeException : CountryCodesExceptions
     {

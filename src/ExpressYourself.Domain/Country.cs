@@ -1,19 +1,15 @@
-﻿using ExpressYourself.Domain.Exceptions;
+﻿using ExpressYourself.Domain.Exceptions.CountryExceptions;
 
 namespace ExpressYourself.Domain;
 
 public class Country
 {
-    public Guid Id { get; private set; }
-    public string TwoLetterCode { get; private set; } = default!;
-    public string ThreeLetterCode { get; private set; } = default!;
-    public string CountryName { get; private set; } = default!;
+    public string TwoLetterCode { get; } = null!; // primary key
+    public string ThreeLetterCode { get; } = null!;
+    public string CountryName { get; } = null!;
 
-    private Country(){ } //ef core constructor
-
-    private Country(Guid id, string twolettercode, string threelettercode, string countryname) // constructor
+    private Country(string twolettercode, string threelettercode, string countryname) // constructor
     {
-        Id = id;
         TwoLetterCode = twolettercode;
         ThreeLetterCode = threelettercode;
         CountryName = countryname;
@@ -21,16 +17,20 @@ public class Country
 
     public static Country CreateNewCountry(string twolettercode, string threelettercode, string countryname)
     {
+        twolettercode = twolettercode.Trim().ToUpper(); // gr => GR
+        threelettercode = threelettercode.Trim().ToUpper();
+        countryname = countryname.Trim().ToUpper();
+
         if (string.IsNullOrWhiteSpace(twolettercode) || twolettercode.Length != 2)
             throw new InvalidTwoLetterCodeException(); // custome exception
 
-        if (string.IsNullOrWhiteSpace(threelettercode) || threelettercode.Length != 3) 
+        if (string.IsNullOrWhiteSpace(threelettercode) || threelettercode.Length != 3)
             throw new InvalidThreeLetterCodeException();          // custome exception
 
         if (string.IsNullOrWhiteSpace(countryname))
             throw new InvalidCountryNameException(countryname);   // custome exception
 
-        return new Country(Guid.NewGuid(), twolettercode, threelettercode, countryname);
+        return new Country(twolettercode, threelettercode, countryname);
 
     }
 
