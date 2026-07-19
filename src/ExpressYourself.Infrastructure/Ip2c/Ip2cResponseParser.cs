@@ -16,9 +16,11 @@ namespace ExpressYourself.Infrastructure.Ip2c
             return status switch
             {
                 Ip2cStatus.Found when p.Length >= 4 => new(status, p[1], p[2], p[3]),
+                Ip2cStatus.Found => new(Ip2cStatus.Invalid, null, null, null),
                 Ip2cStatus.Unknown => new(status, null, null, null),
                 _ => new(Ip2cStatus.Invalid, null, null, null),
             };
+            
         }
     }
 }

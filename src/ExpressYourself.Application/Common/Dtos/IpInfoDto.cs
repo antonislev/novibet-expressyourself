@@ -8,9 +8,9 @@ namespace ExpressYourself.Application.Common.Dtos
     public sealed record IpInfoDto(
 
         string Address,
-        string TwoLetterCode,
-        string ThreeLetterCode,
-        string CountryName
+        string? TwoLetterCode,
+        string? ThreeLetterCode,
+        string? CountryName
         
         );
 }

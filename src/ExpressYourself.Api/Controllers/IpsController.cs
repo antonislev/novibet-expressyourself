@@ -11,6 +11,6 @@ public sealed class IpsController(IIpLookup lookup) : ControllerBase
     public async Task<IActionResult> Get(string address, CancellationToken ct)
     {
         var info = await lookup.LookupAsync(address, ct);
-        return info is null ? NotFound() : Ok(info);
+        return info.TwoLetterCode is null ? NotFound() : Ok(info);
     }
 }

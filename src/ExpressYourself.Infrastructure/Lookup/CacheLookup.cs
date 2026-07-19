@@ -8,13 +8,11 @@ public sealed class CacheLookup(IIpLookup inner, ICacheStore cache, CacheOptions
 {
     public async Task<IpInfoDto?> LookupAsync(string address, CancellationToken ct = default)
     {
-        if (cache.TryGet(address, out var cached))
-            return cached;                          // hit — cached value may itself be null
-
+        var cached = cache.Get(address);
+        if (cached is not null) return cached;
         var resolved = await inner.LookupAsync(address, ct);
-
         cache.Set(address, resolved,
-            resolved is null ? options.NegativeTtl : options.PositiveTtl);   // 5min vs 24h
-        return resolved;
+            resolved.TwoLetterCode is null ? options.NegativeTtl : options.PositiveTtl);
+        return resolved; ;
     }
 }
