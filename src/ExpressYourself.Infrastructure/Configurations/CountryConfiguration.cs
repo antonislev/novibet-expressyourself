@@ -31,8 +31,6 @@ namespace ExpressYourself.Infrastructure.Configurations
                    .IsRequired();
             builder.HasIndex(c => c.CountryName).IsUnique();
 
-            builder.Property(c => c.IpLastUpdatedAt)
-                   .HasColumnType("datetime(3)");
         }
     }
 }
