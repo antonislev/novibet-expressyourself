@@ -1,9 +1,16 @@
-﻿namespace ExpressYourself.Domain.Exceptions.CountryExceptions
+﻿using ExpressYourself.Domain.Exceptions.Enums;
+
+namespace ExpressYourself.Domain.Exceptions.CountryExceptions
 {
     public sealed class InvalidThreeLetterCodeException : CountryCodesExceptions
     {
-        public override string ErrorCode => "INVALID_THREE_LETTER_CODE";
+        public override ErrorCodes ErrorCode => ErrorCodes.InvalidThreeLetterCode;
 
-        public InvalidThreeLetterCodeException() : base($"Invalid Three Letter Code."){ }
+        public string ThreeLetterCode { get; }
+
+        public InvalidThreeLetterCodeException(string threeLetterCode) : base($"Invalid Three Letter Code.")
+        {
+            ThreeLetterCode = threeLetterCode;
+        }
     }
 }

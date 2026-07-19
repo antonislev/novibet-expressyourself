@@ -1,6 +1,6 @@
 ﻿using ExpressYourself.Domain.Exceptions.CountryExceptions;
 
-namespace ExpressYourself.Domain;
+namespace ExpressYourself.Domain.Entities;
 
 public class Country
 {
@@ -22,10 +22,10 @@ public class Country
         countryname = countryname.Trim().ToUpperInvariant();
 
         if (string.IsNullOrWhiteSpace(twolettercode) || twolettercode.Length != 2)
-            throw new InvalidTwoLetterCodeException(); // custome exception
+            throw new InvalidTwoLetterCodeException(twolettercode); // custome exception
 
         if (string.IsNullOrWhiteSpace(threelettercode) || threelettercode.Length != 3)
-            throw new InvalidThreeLetterCodeException();          // custome exception
+            throw new InvalidThreeLetterCodeException(threelettercode);          // custome exception
 
         if (string.IsNullOrWhiteSpace(countryname))
             throw new InvalidCountryNameException(countryname);   // custome exception

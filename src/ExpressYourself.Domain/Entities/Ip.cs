@@ -1,11 +1,10 @@
-﻿
-using ExpressYourself.Domain.Exceptions.CountryExceptions;
+﻿using ExpressYourself.Domain.Exceptions.CountryExceptions;
 using ExpressYourself.Domain.Exceptions.IpExceptions;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Sockets;
 
-namespace ExpressYourself.Domain
+namespace ExpressYourself.Domain.Entities
 {
     public class Ip
     {
@@ -40,7 +39,7 @@ namespace ExpressYourself.Domain
             LastUpdatedAt = Date();
         }
 
-        private static bool IsValidIpv4Address([NotNullWhen(true)] string? address)
+        private static bool IsValidIpv4Address([NotNullWhen(true)] string? address) // με λιγα λογια λεμε οτι αυτο εχουμε κανει το check nullable value
         {
             if (string.IsNullOrWhiteSpace(address))
                 return false;
@@ -57,7 +56,7 @@ namespace ExpressYourself.Domain
             code = code.Trim().ToUpper();
 
             if (code.Length != 2)
-                throw new InvalidTwoLetterCodeException();
+                throw new InvalidTwoLetterCodeException(code);
 
             return code;
         }
