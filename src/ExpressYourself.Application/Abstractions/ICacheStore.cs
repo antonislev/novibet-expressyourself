@@ -1,5 +1,4 @@
 ﻿using ExpressYourself.Application.Common.Dtos;
-using System;
 
 namespace ExpressYourself.Application.Abstractions;
 

@@ -1,7 +1,6 @@
 ﻿using ExpressYourself.Domain.Exceptions.IpExceptions;
 using ExpressYourself.Domain.Values;
 
-using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Sockets;
 
@@ -10,7 +9,7 @@ namespace ExpressYourself.Domain.Entities
     public class Ip
     {
         public string Address { get; } //primary key
-        public CountryTwoLetterCode? CountryTwoLetterCode { get; private set; } //fk apo country *could be null*
+        public CountryTwoLetterCode? CountryTwoLetterCode { get;  set; } //I need this for the update part thats why it's not private any more
         public DateTime LastUpdatedAt { get; private set; }
 
 
