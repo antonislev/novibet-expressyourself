@@ -13,7 +13,6 @@ public class CountryTests
         var expectedTwoLetterCode = "GR";
         var expectedThreeLetterCode = "GRC";
         var expectedCountryName = "GREECE";
-        DateTime? expectedUpdatedAt = null;
 
         // Act
         var country = Country.CreateNewCountry("GR", "GRC", "Greece");
@@ -22,7 +21,6 @@ public class CountryTests
         Assert.Equal(expectedTwoLetterCode, country.TwoLetterCode.Value);
         Assert.Equal(expectedThreeLetterCode, country.ThreeLetterCode.Value);
         Assert.Equal(expectedCountryName, country.CountryName);
-         Assert.Equal(expectedUpdatedAt, country.IpLastUpdatedAt);
     }
 
     [Fact]

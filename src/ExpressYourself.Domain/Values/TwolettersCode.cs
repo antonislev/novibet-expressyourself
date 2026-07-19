@@ -9,10 +9,10 @@ public readonly record struct CountryTwoLetterCode
 
     public static CountryTwoLetterCode Create(string input)
     {
-        var code = input ?? throw new InvalidTwoLetterCodeException();
+        var code = input ?? throw new InvalidTwoLetterCodeException(input!);
 
         if (code.Length != 2 || !code.All(char.IsAsciiLetterUpper))
-            throw new InvalidTwoLetterCodeException();
+            throw new InvalidTwoLetterCodeException(input);
         return new CountryTwoLetterCode(code);
     }
     public override string ToString() => Value;
