@@ -1,8 +1,10 @@
-﻿namespace ExpressYourself.Domain.Exceptions.IpExceptions
+﻿using ExpressYourself.Domain.Exceptions.Enums;
+
+namespace ExpressYourself.Domain.Exceptions.IpExceptions
 {
     public sealed class IpNotResolvedException : IpException
     {
-        public override string ErrorCode => "INVALID_RESOLVE";
+        public override ErrorCodes ErrorCode => ErrorCodes.InvalidResolve;
 
         public string Address { get; }
 

@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yml" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/ExpressYourself.Api/ExpressYourself.Api.csproj" />
     <Project Path="src/ExpressYourself.Application/ExpressYourself.Application.csproj" />

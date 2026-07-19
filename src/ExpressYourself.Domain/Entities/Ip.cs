@@ -11,11 +11,16 @@ namespace ExpressYourself.Domain.Entities
     {
         public string Address { get; } //primary key
         public CountryTwoLetterCode? CountryTwoLetterCode { get; private set; } //fk apo country *could be null*
-      
-        private Ip(string address, CountryTwoLetterCode? countrytwolettercode) // constructor
+        public DateTime LastUpdatedAt { get; private set; }
+
+
+        private Ip(){ } //ef core DONT CHANGE IT AND DONT 
+
+        private Ip(string address, CountryTwoLetterCode? countrytwolettercode, DateTime lastupdatedat) // constructor
         {
             Address = address;
             CountryTwoLetterCode = countrytwolettercode;
+            LastUpdatedAt = lastupdatedat;
         }
 
         public static Ip CreateNewIp(string address, CountryTwoLetterCode? countrytwolettercode)
@@ -24,13 +29,14 @@ namespace ExpressYourself.Domain.Entities
             if (!IsValidIpv4Address(address))
                 throw new InvalidIpAddressException(address);
 
-            return new Ip(address, countrytwolettercode);
+            return new Ip(address, countrytwolettercode, DateTime.UtcNow);
 
         }
 
         public void UpdateCountry(CountryTwoLetterCode? newCountry)
         {
             CountryTwoLetterCode = newCountry; // input au => AU
+            LastUpdatedAt = DateTime.UtcNow;
         }
 
         private static bool IsValidIpv4Address(string? address)
