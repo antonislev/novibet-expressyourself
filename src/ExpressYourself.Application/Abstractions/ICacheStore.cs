@@ -1,15 +1,11 @@
 ﻿using ExpressYourself.Application.Common.Dtos;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace ExpressYourself.Application.Abstractions
+namespace ExpressYourself.Application.Abstractions;
+
+public interface ICacheStore
 {
-    public interface ICacheStore
-    {
-
-        IpInfoDto? Get(string key);                         
-        void Set(string key, IpInfoDto value, TimeSpan ttl);
-        void Evict(string key);
-    }
+    IpInfoDto? Get(string ip);                          // null = den iparxei stin cache
+    void Set(string ip, IpInfoDto info, TimeSpan ttl);
+    void Evict(string ip);
 }
