@@ -14,7 +14,7 @@ namespace ExpressYourself.Domain.Entities
         public DateTime LastUpdatedAt { get; private set; }
 
 
-        private Ip(){ } //ef core DONT CHANGE IT AND DONT DELETE IT 
+        private Ip(){ } //ef core DONT CHANGE IT AND DONT 
 
         private Ip(string address, CountryTwoLetterCode? countrytwolettercode, DateTime lastupdatedat) // constructor
         {
