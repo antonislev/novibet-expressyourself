@@ -9,6 +9,8 @@ public class Country
     public string CountryName { get; } = null!;
     public DateTime? IpLastUpdatedAt { get; }
 
+    private Country(){ } //ef core DONT DELETE IT AND DONT CHANGE IT ! 
+
     private Country(CountryTwoLetterCode twolettercode,  CountryThreeLetterCode threelettercode, string countryname) // constructor
     {
         TwoLetterCode = twolettercode;
