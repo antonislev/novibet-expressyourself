@@ -1,8 +1,10 @@
-﻿namespace ExpressYourself.Domain.Exceptions.CountryExceptions
+﻿using ExpressYourself.Domain.Exceptions.Enums;
+
+namespace ExpressYourself.Domain.Exceptions.CountryExceptions
 {
     public sealed class InvalidCountryNameException : CountryCodesExceptions
     {
-        public override string ErrorCode =>  "INVALID_COUNTRY_NAME";
+        public override ErrorCodes ErrorCode =>  ErrorCodes.InvalidCountryName;
         public string CountryName { get; }
         public InvalidCountryNameException(string countryname) : base($"Invalid Country Name{countryname}")
         {
