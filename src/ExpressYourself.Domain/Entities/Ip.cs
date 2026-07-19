@@ -1,5 +1,6 @@
-﻿using ExpressYourself.Domain.Exceptions.CountryExceptions;
-using ExpressYourself.Domain.Exceptions.IpExceptions;
+﻿using ExpressYourself.Domain.Exceptions.IpExceptions;
+using ExpressYourself.Domain.Values;
+
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Sockets;
@@ -9,58 +10,35 @@ namespace ExpressYourself.Domain.Entities
     public class Ip
     {
         public string Address { get; } //primary key
-        public string? CountryTwoLetterCode { get; private set; } //fk apo country *could be null*
-        public DateTime LastUpdatedAt { get; private set; }
-
-
-        private Ip(string address, string? countrytwolettercode, DateTime lastupdatedat) // constructor
+        public CountryTwoLetterCode? CountryTwoLetterCode { get; private set; } //fk apo country *could be null*
+      
+        private Ip(string address, CountryTwoLetterCode? countrytwolettercode) // constructor
         {
             Address = address;
             CountryTwoLetterCode = countrytwolettercode;
-            LastUpdatedAt = lastupdatedat;
         }
 
-        public static Ip CreateNewIp(string? address, string? countrytwolettercode)
+        public static Ip CreateNewIp(string address, CountryTwoLetterCode? countrytwolettercode)
         {
 
             if (!IsValidIpv4Address(address))
-                throw new InvalidIpAddressException(address); // χρησιμοποιουμε την helper method IsValidIPV4Address που υλοποιήσαμε;
+                throw new InvalidIpAddressException(address);
 
-            countrytwolettercode = NormalizeAndValidateCountryCode(countrytwolettercode);
-
-            return new Ip(address, countrytwolettercode, Date());
+            return new Ip(address, countrytwolettercode);
 
         }
 
-        public void UpdateCountry(string? newCountry)
+        public void UpdateCountry(CountryTwoLetterCode? newCountry)
         {
-
-            CountryTwoLetterCode = NormalizeAndValidateCountryCode(newCountry); // input au => AU
-            LastUpdatedAt = Date();
+            CountryTwoLetterCode = newCountry; // input au => AU
         }
 
-        private static bool IsValidIpv4Address([NotNullWhen(true)] string? address) // με λιγα λογια λεμε οτι αυτο εχουμε κανει το check nullable value
+        private static bool IsValidIpv4Address(string? address)
         {
             if (string.IsNullOrWhiteSpace(address))
                 return false;
 
-            return IPAddress.TryParse(address, out var ipv4) && ipv4.AddressFamily == AddressFamily.InterNetwork && ipv4.ToString() == address;  //με την βοηθεια της IPAddress interface class checkari το address αν ειναι σε μορφη που θελουμε ipv4 τοτε επστρεψε true;
+            return IPAddress.TryParse(address, out var ipv4) && ipv4.AddressFamily == AddressFamily.InterNetwork && ipv4.ToString() == address;
         }
-
-
-        private static string? NormalizeAndValidateCountryCode(string? code)
-        {
-            if (string.IsNullOrWhiteSpace(code))
-                return null;
-
-            code = code.Trim().ToUpper();
-
-            if (code.Length != 2)
-                throw new InvalidTwoLetterCodeException(code);
-
-            return code;
-        }
-
-        private static DateTime Date() => DateTime.UtcNow;
     }
 }
