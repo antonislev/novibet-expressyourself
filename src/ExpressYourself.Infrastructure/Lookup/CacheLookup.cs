@@ -6,7 +6,7 @@ namespace ExpressYourself.Infrastructure.Lookup;
 
 public sealed class CacheLookup(IIpLookup inner, ICacheStore cache, CacheOptions options) : IIpLookup
 {
-    public async Task<IpInfoDto?> LookupAsync(string address, CancellationToken ct = default)
+    public async Task<IpInfoDto> LookupAsync(string address, CancellationToken ct = default)
     {
         var cached = cache.Get(address);
         if (cached is not null) return cached;
