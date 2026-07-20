@@ -22,7 +22,7 @@ public static class DependencyInjection
 
         // Registration order IS the policy. Inner → outer. 
         services.AddScoped<IIpLookup>(sp => sp.GetRequiredService<IIpSource>());
-        // services.Decorate<IIpLookup, DatabaseLookup>();   // ← the ONE line to add when the DB lands
+        services.Decorate<IIpLookup, DatabaseLookup>();   // ← the ONE line to add when the DB lands
         services.Decorate<IIpLookup, CacheLookup>();
 
         return services;
