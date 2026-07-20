@@ -1,5 +1,4 @@
 ﻿using ExpressYourself.Domain.Entities;
-using ExpressYourself.Domain.Values;
 using Microsoft.EntityFrameworkCore;
 
 namespace ExpressYourself.Infrastructure.Context

@@ -1,4 +1,4 @@
-﻿    using ExpressYourself.Domain.Exceptions.CountryExceptions;
+﻿using ExpressYourself.Domain.Exceptions.CountryExceptions;
 using ExpressYourself.Domain.Values;
 
 namespace ExpressYourself.Domain.Entities;
@@ -10,7 +10,7 @@ public class Country
 
     private Country(){ } //ef core DONT DELETE IT AND DONT CHANGE IT ! 
 
-    private Country(CountryTwoLetterCode twolettercode,  CountryThreeLetterCode threelettercode, string countryname) // constructor
+    public Country(CountryTwoLetterCode twolettercode,  CountryThreeLetterCode threelettercode, string countryname) // constructor
     {
         TwoLetterCode = twolettercode;
         ThreeLetterCode = threelettercode;
