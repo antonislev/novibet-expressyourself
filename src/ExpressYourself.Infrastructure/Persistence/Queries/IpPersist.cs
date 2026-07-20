@@ -29,11 +29,11 @@ public class IpAdressPersistence : IIpAdressPersistence
                 ipRequest.ThreeLetterCode!,
                 ipRequest.CountryName!);
 
-            await _db.Countries.AddAsync(newCountry);
+            await _db.Countries.AddAsync(newCountry , ct);
         }
 
         var newIp = Ip.CreateNewIp(ipRequest.Address, twoLetterCodecode);
-        await _db.IpAddresses.AddAsync(newIp);
+        await _db.IpAddresses.AddAsync(newIp , ct);
         await _db.SaveChangesAsync();
     }
 }
