@@ -8,6 +8,7 @@
 
 	<ItemGroup>
 		<!-- Lookup chain: gateway (HttpClient) + memory cache + decorator wiring -->
+		<PackageReference Include="MediatR" Version="12.3.0" />
 		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.10" />
 		<PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.10" />
 		<PackageReference Include="Scrutor" Version="7.0.0" />
