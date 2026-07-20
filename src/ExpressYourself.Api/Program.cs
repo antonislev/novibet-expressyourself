@@ -17,6 +17,8 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(opt =>
+        opt.SwaggerEndpoint("/openapi/v1.json", "ExpressYourself API"));
 }
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();    
