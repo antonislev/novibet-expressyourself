@@ -14,7 +14,7 @@ namespace ExpressYourself.Domain.Entities
         public DateTime LastUpdatedAt { get; private set; }
 
 
-        private Ip(){ } //ef core DONT CHANGE IT AND DONT 
+        private Ip(){ } //F Core requires this for materialization  do not remove, do not add logic
 
         private Ip(string address, CountryTwoLetterCode? countrytwolettercode, DateTime lastupdatedat) // constructor
         {
@@ -35,7 +35,7 @@ namespace ExpressYourself.Domain.Entities
 
         public void UpdateCountry(CountryTwoLetterCode? newCountry)
         {
-            CountryTwoLetterCode = newCountry; // input au => AU
+            CountryTwoLetterCode = newCountry;
             LastUpdatedAt = DateTime.UtcNow;
         }
 
