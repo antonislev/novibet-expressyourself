@@ -66,7 +66,7 @@ public class Ip2cLookupTests
     }
 
     [Fact]
-    public async Task LookupAsync_CallsIp2cWithAddressPath()
+    public async Task Ip2c_LastRequest_CreatesValidRequest()
     {
         var handler = StubHttpMessageHandler.Returns("1;US;USA;United States");
         var gateway = Gateway(handler);
