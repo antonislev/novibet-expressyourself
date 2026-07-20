@@ -30,7 +30,7 @@ namespace ExpressYourself.Infrastructure.Configurations
                    .OnDelete(DeleteBehavior.SetNull);
 
             builder.Property(i => i.LastUpdatedAt)
-                   .HasColumnType("datetime(3)")
+                   .HasColumnType("datetime2(3)")
                    .IsRequired();
 
         }
