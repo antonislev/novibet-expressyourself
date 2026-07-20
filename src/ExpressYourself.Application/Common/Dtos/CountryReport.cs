@@ -1,12 +1,9 @@
-﻿using System;
+﻿using ExpressYourself.Domain.Exceptions.CountryExceptions;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace ExpressYourself.Application.Common.Dtos
 {
-    public record CountryReport() {
-        public string CountryName { get; set; } = default!;
-        public int IpCount { get; set; }
-        public DateTime LastUpdate { get; set; }
-    };
+    public record CountryReport(string CountryName, int AddressesCount, DateTime LastAddressUpdated);
 }

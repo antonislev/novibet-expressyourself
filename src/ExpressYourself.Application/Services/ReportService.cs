@@ -1,14 +1,9 @@
 ﻿using ExpressYourself.Application.Abstractions;
 using ExpressYourself.Application.Common.Dtos;
-using System;
-using System.Collections.Generic;
-using System.IO.Compression;
-using System.Runtime.CompilerServices;
-using System.Text;
 
 namespace ExpressYourself.Application.Services
 {
-    internal class ReportService:IIpRepositoryMatrix
+    public class ReportService:IIpRepositoryMatrix
     {
         //Aplication layer.Edo ftiaxnoume ta dedomena prin ftasoun sto repository
         //milaei mono me IIpRepository (abstraction) kai oxi me to IpRepository

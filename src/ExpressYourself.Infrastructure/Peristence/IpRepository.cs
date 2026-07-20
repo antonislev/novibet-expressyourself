@@ -34,12 +34,12 @@ namespace ExpressYourself.Infrastructure.Peristence
                 q = q.Where(x => countryTwoLetterCode.Contains(x.country.TwoLetterCode.Value));
             }
             //omadopoihsh ana xora kai ypologismos ton stroixeion
-            var report = await q.GroupBy(x=>x.country.CountryName).Select(g=>new CountryReport
-            {
-                CountryName=g.Key,//kleidi omadopoihshs
-                IpCount=g.Count(),//poses ip exei h omada
-                LastUpdate=g.Max(x=>x.ip.LastUpdatedAt)//pote egine update
-            }).ToListAsync();
+            var report = await q.GroupBy(x => x.country.CountryName)
+                    .Select(g => new CountryReport(
+                     g.Key,
+                     g.Count(),
+                    g.Max(x => x.ip.LastUpdatedAt)))
+                        .ToListAsync();
             //to ToListAsync einai ayto pou kanei execute to query
             return report;
             
