@@ -1,8 +1,10 @@
 ﻿using ExpressYourself.Application.Abstractions;
+using ExpressYourself.Application.Dtos;
+using ExpressYourself.Application.Ips;
 using ExpressYourself.Infrastructure.Caching;
 using ExpressYourself.Infrastructure.Ip2c;
-using ExpressYourself.Infrastructure.Lookup;
 using ExpressYourself.Infrastructure.Persistence;
+using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ExpressYourself.Infrastructure;
@@ -21,15 +23,11 @@ public static class DependencyInjection
             c.Timeout = TimeSpan.FromSeconds(5);
         });
 
-        services.AddScoped<IpAdressPersistence>(); // inner, concrete
-        services.AddScoped<IIpAdressPersistence>(sp =>
-            new CachingIpAddressPersistence(
-                sp.GetRequiredService<ICacheStore>(),
-                sp.GetRequiredService<IpAdressPersistence>()));
-        // Registration order IS the policy. Inner → outer. 
-        services.AddScoped<IIpLookup>(sp => sp.GetRequiredService<IIpSource>());
-        // services.Decorate<IIpLookup, DatabaseLookup>();   // ← the ONE line to add when the DB lands
-        services.Decorate<IIpLookup, CacheLookup>();
+        services.AddScoped<IIpAddressReader, IpAddressReader>();
+        services.AddScoped<IIpAdressPersistence, IpAdressPersistence>();   // raw (χωρίς caching decorator)
+
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(LookupIpQuery).Assembly));
+        services.AddScoped<IPipelineBehavior<LookupIpQuery, IpInfoDto>, CachingBehavior>();
 
         return services;
     }
