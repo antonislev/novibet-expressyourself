@@ -1,4 +1,4 @@
-﻿using ExpressYourself.Application.Common.Dtos;
+﻿using ExpressYourself.Application.Dtos;
 using System.Net;
 using System.Net.Http.Json;
 using Xunit;

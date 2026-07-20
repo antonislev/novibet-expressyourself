@@ -1,5 +1,5 @@
 ﻿using ExpressYourself.Application.Abstractions;
-using ExpressYourself.Application.Common.Dtos;
+using ExpressYourself.Application.Dtos;
 using ExpressYourself.Infrastructure.Ip2c.Exceptions;
 
 namespace ExpressYourself.Infrastructure.Ip2c;

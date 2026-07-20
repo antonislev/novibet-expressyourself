@@ -2,6 +2,7 @@
 using ExpressYourself.Infrastructure.Caching;
 using ExpressYourself.Infrastructure.Ip2c;
 using ExpressYourself.Infrastructure.Lookup;
+using ExpressYourself.Infrastructure.Persistence;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ExpressYourself.Infrastructure;
@@ -20,6 +21,11 @@ public static class DependencyInjection
             c.Timeout = TimeSpan.FromSeconds(5);
         });
 
+        services.AddScoped<IpAdressPersistence>(); // inner, concrete
+        services.AddScoped<IIpAdressPersistence>(sp =>
+            new CachingIpAddressPersistence(
+                sp.GetRequiredService<ICacheStore>(),
+                sp.GetRequiredService<IpAdressPersistence>()));
         // Registration order IS the policy. Inner → outer. 
         services.AddScoped<IIpLookup>(sp => sp.GetRequiredService<IIpSource>());
         // services.Decorate<IIpLookup, DatabaseLookup>();   // ← the ONE line to add when the DB lands
