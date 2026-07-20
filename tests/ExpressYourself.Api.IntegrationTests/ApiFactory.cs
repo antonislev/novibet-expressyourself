@@ -1,12 +1,15 @@
 ﻿using ExpressYourself.Application.Abstractions;
+using ExpressYourself.Infrastructure.Context;
 using ExpressYourself.Infrastructure.Ip2c;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;   // IDbContextOptionsConfiguration<>
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace ExpressYourself.Api.IntegrationTests;
-//DI WIRING
 
 public sealed class ApiFactory : WebApplicationFactory<Program>
 {
@@ -16,6 +19,12 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     {
         builder.ConfigureTestServices(services =>
         {
+            
+            services.RemoveAll<DbContextOptions<ExpressYourselfDbContext>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<ExpressYourselfDbContext>>();
+
+            services.AddDbContext<ExpressYourselfDbContext>(o => o.UseInMemoryDatabase("tests"));
+
             services.AddHttpClient<IIpSource, Ip2cLookup>(c => c.BaseAddress = new Uri("https://ip2c.org/"))
                     .ConfigurePrimaryHttpMessageHandler(() => Ip2c);
         });
