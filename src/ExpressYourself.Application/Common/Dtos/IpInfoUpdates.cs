@@ -4,7 +4,7 @@ using ExpressYourself.Application.Common.Enum;
 
 namespace ExpressYourself.Application.Common.Dtos
 {
-    public record IpInfoUpdates
+    public record IpInfoUpdatesDto
     (
         string Address,
         IpStatus Status,
