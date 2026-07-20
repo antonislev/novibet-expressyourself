@@ -28,8 +28,8 @@ namespace ExpressYourself.Infrastructure
             // Invalid = 0
             // Unknown = 2
             // Remove IP completely (tell me if you want to keep the ip and perpuslly put them on null)
-            if (info.Status == IpStatus.Invalid ||
-                info.Status == IpStatus.Unknown)
+            if (info.Status == IpStatus.InvalidInput ||
+                info.Status == IpStatus.UnknownIp)
             {
                 dbContext.IpAddresses.Remove(ip);
 

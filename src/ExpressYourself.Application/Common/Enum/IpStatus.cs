@@ -2,9 +2,9 @@
 {
     public enum IpStatus : byte
     {
-        Invalid = 0,
-        Found = 1,
-        Unknown = 2
+        InvalidInput = 0,
+        Success = 1,
+        UnknownIp = 2
     }
 }
 
