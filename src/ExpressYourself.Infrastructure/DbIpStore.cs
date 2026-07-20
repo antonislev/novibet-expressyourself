@@ -12,7 +12,7 @@ namespace ExpressYourself.Infrastructure
     public sealed class DbIpStore(ExpressYourselfDbContext dbContext) : IDbIpStore
     {
         public async Task ApplyAsync(
-            IpInfoUpdates info,
+            IpInfoUpdatesDto info,
             CancellationToken cancellationToken = default)
         {
             var ip = await dbContext.IpAddresses
