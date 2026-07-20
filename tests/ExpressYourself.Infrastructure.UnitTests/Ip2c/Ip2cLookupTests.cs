@@ -1,5 +1,5 @@
 ﻿using System.Net;
-using ExpressYourself.Application.Common.Dtos;
+using ExpressYourself.Application.Dtos;
 using ExpressYourself.Infrastructure.Ip2c;
 using ExpressYourself.Infrastructure.Ip2c.Exceptions;
 using Xunit;
