@@ -68,7 +68,7 @@ namespace ExpressYourself.Infrastructure
             }
 
 
-            ip.CountryTwoLetterCode = code;
+            ip.UpdateCountry(code); //I used your method on the line Domain.Ip line 35 to resolve the encapsulation problem
 
 
             // LastUpdatedAt handled by database

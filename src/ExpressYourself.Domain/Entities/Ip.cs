@@ -9,9 +9,9 @@ namespace ExpressYourself.Domain.Entities
     public class Ip
     {
         public string Address { get; } //primary key
-        public CountryTwoLetterCode? CountryTwoLetterCode { get;  set; } //I need this for the update part thats why it's not private any more
+        public CountryTwoLetterCode? CountryTwoLetterCode { get; private set; } //Stayed the same for encapsulation
         public DateTime LastUpdatedAt { get; private set; }
-
+   
 
         private Ip(){ } //ef core DONT CHANGE IT AND DONT 
 

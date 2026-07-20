@@ -1,10 +1,11 @@
-﻿using ExpressYourself.Domain.Entities;
+﻿using ExpressYourself.Application;
+using ExpressYourself.Domain.Entities;
 using ExpressYourself.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 
 namespace ExpressYourself.Infrastructure
 {
-    public class FetchAllIps
+    public class FetchAllIps : IFetchAllIps
     {
         private readonly ExpressYourselfDbContext _dbContext;
 
