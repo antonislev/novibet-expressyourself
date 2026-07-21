@@ -9,16 +9,11 @@ namespace ExpressYourself.Infrastructure.UnitTests.Persistence.Jobs
 {
     public class FetchAllIpsTest : IClassFixture<ApiFactory>
     {
-        private readonly ApiFactory _factory;
-
-        public FetchAllIpsTest(ApiFactory factory)
-        {
-            _factory = factory;
-        }
 
         [Fact(DisplayName = "FetchAllIps Test InMemory Tets")]
         public async Task FetchPageAsync_Collect_AllIpsFromDbAndPageSizeTest()
         {
+            ApiFactory _factory = new();
             // Arrange
             using var scope = _factory.Services.CreateScope();
 
@@ -77,6 +72,7 @@ namespace ExpressYourself.Infrastructure.UnitTests.Persistence.Jobs
         [Fact (DisplayName = "Assert Empty result after limit page")]
         public async Task FetchPageAsync_WhenPageDoesNotExist_ReturnsEmptyList()
         {
+            ApiFactory _factory = new();
             using var scope = _factory.Services.CreateScope();
 
             var db = scope.ServiceProvider
@@ -95,7 +91,7 @@ namespace ExpressYourself.Infrastructure.UnitTests.Persistence.Jobs
         Ip.CreateNewIp("89.89.89.89", CountryTwoLetterCode.Create("AU")),
         Ip.CreateNewIp("100.100.100.100", CountryTwoLetterCode.Create("AU")),
         Ip.CreateNewIp("204.204.204.204", CountryTwoLetterCode.Create("US")),
-        Ip.CreateNewIp("172.0.0.1", CountryTwoLetterCode.Create("US")),
+        Ip.CreateNewIp("172.0.46.102", CountryTwoLetterCode.Create("US")),
         Ip.CreateNewIp("123.123.123.123", CountryTwoLetterCode.Create("US"))
     };
 
@@ -108,7 +104,7 @@ namespace ExpressYourself.Infrastructure.UnitTests.Persistence.Jobs
 
 
             var result = await sut.FetchPageAsync(
-                page: 4,
+                page: 2,
                 pageSize: 10);
 
 
