@@ -19,8 +19,8 @@ public static class DependencyInjection
         services.AddMemoryCache();
         services.AddSingleton(new CacheOptions());
         services.AddSingleton<ICacheStore, MemoryCacheStore>();
-        services.AddScoped<IIpRepository, IpRepository>();
-        services.AddScoped<IIpRepository, ReportService>();
+        services.AddScoped<IIpReportRepository, IpReportReader>();
+        services.AddScoped<IIpReportRepository, ReportService>();
         services.AddHttpClient<IIpSource, Ip2cLookup>(c =>
         {
             c.BaseAddress = new Uri("https://ip2c.org/");
@@ -29,7 +29,7 @@ public static class DependencyInjection
 
         services.AddScoped<IIpAddressReader, IpAddressReader>();
         services.AddScoped<IIpAdressPersistence, IpAdressPersistence>();   // raw (χωρίς caching decorator)
-
+        services.AddScoped<IIpReportRepository, IpReportReader>();
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(LookupIpQuery).Assembly));
         services.AddScoped<IPipelineBehavior<LookupIpQuery, IpInfoDto>, CachingBehavior>();
 

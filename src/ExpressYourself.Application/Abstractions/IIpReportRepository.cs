@@ -5,9 +5,9 @@ using System.Text;
 
 namespace ExpressYourself.Application.Abstractions
 {
-    public interface IIpRepository
+    public interface IIpReportRepository
     {
         Task<IReadOnlyList<CountryInfoDto>> GetCountryReportAsync(
-        IReadOnlyCollection<string>? countryTwoLetterCodes);
+            IReadOnlyCollection<string>? countryTwoLetterCodes);
     }
 }

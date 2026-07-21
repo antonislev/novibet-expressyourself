@@ -3,12 +3,12 @@ using ExpressYourself.Application.Dtos;
 
 namespace ExpressYourself.Application.Services
 {
-    public class ReportService:IIpRepository
+    public class ReportService: IIpReportRepository
     {
         //Aplication layer.Edo ftiaxnoume ta dedomena prin ftasoun sto repository
-        //milaei mono me IIpRepository (abstraction) kai oxi me to IpRepository
-        private readonly IIpRepository _ipRepository;
-        public ReportService(IIpRepository ipRepository)
+        //milaei mono me IIpReportRepository (abstraction) kai oxi me to IpRepository
+        private readonly IIpReportRepository _ipRepository;
+        public ReportService(IIpReportRepository ipRepository)
         {
             _ipRepository = ipRepository;
         }

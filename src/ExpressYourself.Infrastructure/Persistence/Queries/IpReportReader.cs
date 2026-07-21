@@ -9,16 +9,16 @@ using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace ExpressYourself.Infrastructure.Peristence
 {
-    public class IpRepository : IIpRepository
+    public class IpReportReader : IIpReportRepository
     {
         //Ftiaxnoume to IIpRespository me to efcore
         private readonly ExpressYourselfDbContext _db;
-        public IpRepository(ExpressYourselfDbContext db)
+        public IpReportReader(ExpressYourselfDbContext db)
         {
             _db = db;
         }
         //Ftiaxnoume to report 'Poses ip exei kathe xora kai pote egine teleytaia fora update"
-        public async Task<IReadOnlyList<CountryInfoDto>>GetCountryReportAsync(
+        public async Task<IReadOnlyList<CountryInfoDto>> GetCountryReportAsync(
             IReadOnlyCollection<string>? countryTwoLetterCode
             )
         {
@@ -28,9 +28,10 @@ namespace ExpressYourself.Infrastructure.Peristence
             var q = from ip in _db.IpAddresses.AsNoTracking()
                     join country in _db.Countries.AsNoTracking()
                     on ip.CountryTwoLetterCode equals country.TwoLetterCode
-                    select new {ip,country};
+                    select new { ip, country };
             //kanoume apply to proairetiko filtro xoras 
-            if (countryTwoLetterCode is { Count: > 0 }) {
+            if (countryTwoLetterCode is { Count: > 0 })
+            {
                 q = q.Where(x => countryTwoLetterCode.Contains(x.country.TwoLetterCode.Value));
             }
             //omadopoihsh ana xora kai ypologismos ton stroixeion
@@ -42,7 +43,7 @@ namespace ExpressYourself.Infrastructure.Peristence
                         .ToListAsync();
             //to ToListAsync einai ayto pou kanei execute to query
             return report;
-            
+
         }
     }
 }
