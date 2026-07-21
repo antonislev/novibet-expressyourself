@@ -10,7 +10,7 @@ public class Country
 
     private Country(){ } //ef core DONT DELETE IT AND DONT CHANGE IT ! 
 
-    public Country(CountryTwoLetterCode twolettercode,  CountryThreeLetterCode threelettercode, string countryname) // constructor
+    private Country(CountryTwoLetterCode twolettercode,  CountryThreeLetterCode threelettercode, string countryname) // constructor
     {
         TwoLetterCode = twolettercode;
         ThreeLetterCode = threelettercode;

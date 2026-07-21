@@ -34,6 +34,6 @@ public class IpAdressPersistence : IIpAdressPersistence
 
         var newIp = Ip.CreateNewIp(ipRequest.Address, twoLetterCodecode);
         await _db.IpAddresses.AddAsync(newIp , ct);
-        await _db.SaveChangesAsync();
+        await _db.SaveChangesAsync(ct);
     }
 }
