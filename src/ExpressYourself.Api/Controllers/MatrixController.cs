@@ -9,8 +9,8 @@ namespace ExpressYourself.Api.Controllers
     public class MatrixController : ControllerBase
     {
         private readonly ISender _medaitor;
-        private readonly IIpRepositoryMatrix _ipRepositoryMatrix;
-        public MatrixController(ISender mediator, IIpRepositoryMatrix ipRepositoryMatrix)
+        private readonly IIpRepository _ipRepositoryMatrix;
+        public MatrixController(ISender mediator, IIpRepository ipRepositoryMatrix)
         {
             _medaitor = mediator;
             _ipRepositoryMatrix = ipRepositoryMatrix;

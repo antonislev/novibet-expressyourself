@@ -22,7 +22,7 @@ public static class DependencyInjection
             c.Timeout = TimeSpan.FromSeconds(5);
         });
         services.AddScoped<IIpRepository, IpRepository>();
-        services.AddScoped<IIpRepositoryMatrix, ReportService>();
+        services.AddScoped<IIpRepository, ReportService>();
         // Registration order IS the policy. Inner → outer. 
         services.AddScoped<IIpLookup>(sp => sp.GetRequiredService<IIpSource>());
         // services.Decorate<IIpLookup, DatabaseLookup>();   // ← the ONE line to add when the DB lands

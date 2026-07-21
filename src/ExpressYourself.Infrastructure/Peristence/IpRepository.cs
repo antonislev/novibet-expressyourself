@@ -18,7 +18,7 @@ namespace ExpressYourself.Infrastructure.Peristence
             _db = db;
         }
         //Ftiaxnoume to report 'Poses ip exei kathe xora kai pote egine teleytaia fora update"
-        public async Task<IReadOnlyList<CountryReport>>GetCountryReportAsync(
+        public async Task<IReadOnlyList<CountryInfoDto>>GetCountryReportAsync(
             IReadOnlyCollection<string>? countryTwoLetterCode
             )
         {
@@ -35,7 +35,7 @@ namespace ExpressYourself.Infrastructure.Peristence
             }
             //omadopoihsh ana xora kai ypologismos ton stroixeion
             var report = await q.GroupBy(x => x.country.CountryName)
-                    .Select(g => new CountryReport(
+                    .Select(g => new CountryInfoDto(
                      g.Key,
                      g.Count(),
                     g.Max(x => x.ip.LastUpdatedAt)))

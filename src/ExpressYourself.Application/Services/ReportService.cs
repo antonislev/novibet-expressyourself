@@ -3,7 +3,7 @@ using ExpressYourself.Application.Common.Dtos;
 
 namespace ExpressYourself.Application.Services
 {
-    public class ReportService:IIpRepositoryMatrix
+    public class ReportService:IIpRepository
     {
         //Aplication layer.Edo ftiaxnoume ta dedomena prin ftasoun sto repository
         //milaei mono me IIpRepository (abstraction) kai oxi me to IpRepository
@@ -14,7 +14,7 @@ namespace ExpressYourself.Application.Services
         }
         //oi kodikoi ton xoron.Prota tou ftiaxnoume se mia morfi
         //kanonikh kai meta ta pername sto repository
-        public Task<IReadOnlyList<CountryReport>> GetCountryReportAsync(IReadOnlyCollection<string>? countries)
+        public Task<IReadOnlyList<CountryInfoDto>> GetCountryReportAsync(IReadOnlyCollection<string>? countries)
         {
             var normal = NormalizeCodes(countries);
             return _ipRepository.GetCountryReportAsync(normal);

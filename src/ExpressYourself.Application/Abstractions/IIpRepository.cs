@@ -7,7 +7,7 @@ namespace ExpressYourself.Application.Abstractions
 {
     public interface IIpRepository
     {
-        Task<IReadOnlyList<CountryReport>> GetCountryReportAsync(
+        Task<IReadOnlyList<CountryInfoDto>> GetCountryReportAsync(
         IReadOnlyCollection<string>? countryTwoLetterCodes);
     }
 }

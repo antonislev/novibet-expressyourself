@@ -5,5 +5,5 @@ using System.Text;
 
 namespace ExpressYourself.Application.Common.Dtos
 {
-    public record CountryReport(string CountryName, int AddressesCount, DateTime LastAddressUpdated);
+    public record CountryInfoDto(string CountryName, int AddressesCount, DateTime LastAddressUpdated);
 }
