@@ -14,12 +14,12 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
         }
         catch (InvalidIpAddressException ex)
         {
-            await Write(context, StatusCodes.Status400BadRequest, ex.Message);
+            await Write(context, StatusCodes.Status400BadRequest, ex.ErrorCode.ToString());
         }
         catch (Ip2cContractException ex)
         {
             logger.LogWarning("ip2c contract violation for {Address}: {Body}", ex.Address, ex.ResponseBody);
-            await Write(context, StatusCodes.Status502BadGateway, "...");
+            await Write(context, StatusCodes.Status502BadGateway, "The IP information provider returned an unexpected response.");
         }
         catch (FluentValidation.ValidationException ex)
         {

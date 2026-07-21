@@ -5,7 +5,7 @@ using ExpressYourself.Application.Abstractions;
 using System.Net;
 using ExpressYourself.Domain.Values;
 
-namespace ExpressYourself.Infrastructure.Persistence;
+namespace ExpressYourself.Infrastructure.Persistence.Commands;
 
 public class IpAdressPersistence : IIpAdressPersistence
 {
