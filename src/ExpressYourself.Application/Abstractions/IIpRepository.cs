@@ -1,4 +1,4 @@
-﻿using ExpressYourself.Application.Common.Dtos;
+﻿using ExpressYourself.Application.Dtos;
 using System;
 using System.Collections.Generic;
 using System.Text;
