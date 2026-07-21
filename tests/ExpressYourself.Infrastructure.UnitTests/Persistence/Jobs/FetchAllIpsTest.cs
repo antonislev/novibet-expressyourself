@@ -3,6 +3,7 @@ using ExpressYourself.Api.IntegrationTests;
 using ExpressYourself.Domain.Entities;
 using ExpressYourself.Domain.Values;
 using ExpressYourself.Infrastructure.Context;
+using ExpressYourself.Infrastructure.Persistence.Queries;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ExpressYourself.Infrastructure.UnitTests.Persistence.Jobs
