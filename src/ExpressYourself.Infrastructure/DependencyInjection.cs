@@ -4,6 +4,7 @@ using ExpressYourself.Application.Ips;
 using ExpressYourself.Infrastructure.Caching;
 using ExpressYourself.Infrastructure.Ip2c;
 using ExpressYourself.Infrastructure.Persistence;
+using ExpressYourself.Infrastructure.Persistence.Commands;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 

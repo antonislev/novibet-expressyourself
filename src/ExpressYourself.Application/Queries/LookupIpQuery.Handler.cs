@@ -16,7 +16,7 @@ public sealed class LookupIpQueryHandler(
         if (local is not null) return local;
 
         var resolved = await source.LookupAsync(request.Address, ct);   // πάντα DTO
-        await persistence.Persist(resolved, ct);   // η Persist κάνει skip τα unknown μόνη της
-        return resolved;
+        await persistence.Persist(resolved!, ct);   // η Persist κάνει skip τα unknown μόνη της
+        return resolved!;
     }
 }

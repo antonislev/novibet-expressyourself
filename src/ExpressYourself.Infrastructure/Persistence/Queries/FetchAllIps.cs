@@ -3,7 +3,7 @@ using ExpressYourself.Domain.Entities;
 using ExpressYourself.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
 
-namespace ExpressYourself.Infrastructure
+namespace ExpressYourself.Infrastructure.Persistence.Queries
 {
     public class FetchAllIps : IFetchAllIps
     {
