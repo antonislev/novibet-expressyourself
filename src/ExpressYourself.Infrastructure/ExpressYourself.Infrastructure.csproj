@@ -29,4 +29,8 @@
 		<ProjectReference Include="..\ExpressYourself.Domain\ExpressYourself.Domain.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="Persistence\Jobs\" />
+	</ItemGroup>
+
 </Project>
