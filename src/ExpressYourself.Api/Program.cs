@@ -1,4 +1,5 @@
 using ExpressYourself.Api.Middleware;
+using ExpressYourself.Application;
 using ExpressYourself.Infrastructure;
 using ExpressYourself.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();                      
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure();
 
 builder.Services.AddDbContext<ExpressYourselfDbContext>(opt =>
