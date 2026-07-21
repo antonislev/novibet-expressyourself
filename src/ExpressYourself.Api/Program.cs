@@ -16,7 +16,7 @@ var connection_string = builder.Configuration.GetConnectionString("Connection")
     ?? throw new InvalidOperationException("Connection String Connections is not configured.");
 
 builder.Services.AddDbContext<ExpressYourselfDbContext>(opt =>
-    opt.UseSqlServer(builder.Configuration.GetConnectionString(connection_string)));
+    opt.UseSqlServer(connection_string));
 
 var app = builder.Build();
 
