@@ -85,18 +85,18 @@ namespace ExpressYourself.Infrastructure.UnitTests.Persistence.Jobs
 
             var ips = new[]
             {
-        Ip.CreateNewIp("123.12.34.112", CountryTwoLetterCode.Create("CN")),
-        Ip.CreateNewIp("123.12.34.120", CountryTwoLetterCode.Create("CN")),
-        Ip.CreateNewIp("123.23.45.100", CountryTwoLetterCode.Create("VN")),
-        Ip.CreateNewIp("203.23.45.100", CountryTwoLetterCode.Create("AU")),
-        Ip.CreateNewIp("203.23.45.101", CountryTwoLetterCode.Create("AU")),
-        Ip.CreateNewIp("203.23.45.102", CountryTwoLetterCode.Create("AU")),
-        Ip.CreateNewIp("203.23.45.103", CountryTwoLetterCode.Create("AU")),
-        Ip.CreateNewIp("203.23.46.103", CountryTwoLetterCode.Create("AU")),
-        Ip.CreateNewIp("203.24.46.103", CountryTwoLetterCode.Create("AU")),
-        Ip.CreateNewIp("204.24.46.101", CountryTwoLetterCode.Create("US")),
-        Ip.CreateNewIp("204.24.46.102", CountryTwoLetterCode.Create("US")),
-        Ip.CreateNewIp("204.24.46.103", CountryTwoLetterCode.Create("US"))
+        Ip.CreateNewIp("32.32.32.32", CountryTwoLetterCode.Create("CN")),
+        Ip.CreateNewIp("31.31.31.31", CountryTwoLetterCode.Create("CN")),
+        Ip.CreateNewIp("22.22.22.22", CountryTwoLetterCode.Create("VN")),
+        Ip.CreateNewIp("21.21.21.21", CountryTwoLetterCode.Create("AU")),
+        Ip.CreateNewIp("20.20.20.20", CountryTwoLetterCode.Create("AU")),
+        Ip.CreateNewIp("19.19.19.19", CountryTwoLetterCode.Create("AU")),
+        Ip.CreateNewIp("80.23.80.80", CountryTwoLetterCode.Create("AU")),
+        Ip.CreateNewIp("89.89.89.89", CountryTwoLetterCode.Create("AU")),
+        Ip.CreateNewIp("100.100.100.100", CountryTwoLetterCode.Create("AU")),
+        Ip.CreateNewIp("204.204.204.204", CountryTwoLetterCode.Create("US")),
+        Ip.CreateNewIp("172.0.0.1", CountryTwoLetterCode.Create("US")),
+        Ip.CreateNewIp("123.123.123.123", CountryTwoLetterCode.Create("US"))
     };
 
             db.IpAddresses.AddRange(ips);
@@ -108,7 +108,7 @@ namespace ExpressYourself.Infrastructure.UnitTests.Persistence.Jobs
 
 
             var result = await sut.FetchPageAsync(
-                page: 2,
+                page: 4,
                 pageSize: 10);
 
 
