@@ -1,7 +1,9 @@
 ﻿using ExpressYourself.Application.Abstractions;
+using ExpressYourself.Application.Services;
 using ExpressYourself.Infrastructure.Caching;
 using ExpressYourself.Infrastructure.Ip2c;
 using ExpressYourself.Infrastructure.Lookup;
+using ExpressYourself.Infrastructure.Peristence;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ExpressYourself.Infrastructure;
@@ -19,7 +21,8 @@ public static class DependencyInjection
             c.BaseAddress = new Uri("https://ip2c.org/");
             c.Timeout = TimeSpan.FromSeconds(5);
         });
-
+        services.AddScoped<IIpRepository, IpRepository>();
+        services.AddScoped<IIpRepositoryMatrix, ReportService>();
         // Registration order IS the policy. Inner → outer. 
         services.AddScoped<IIpLookup>(sp => sp.GetRequiredService<IIpSource>());
         // services.Decorate<IIpLookup, DatabaseLookup>();   // ← the ONE line to add when the DB lands
