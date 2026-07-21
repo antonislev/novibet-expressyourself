@@ -1,4 +1,4 @@
-﻿    using ExpressYourself.Domain.Exceptions.CountryExceptions;
+﻿using ExpressYourself.Domain.Exceptions.CountryExceptions;
 using ExpressYourself.Domain.Values;
 
 namespace ExpressYourself.Domain.Entities;

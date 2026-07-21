@@ -1,5 +1,6 @@
 ﻿using ExpressYourself.Domain.Exceptions.IpExceptions;
 using ExpressYourself.Infrastructure.Ip2c.Exceptions;
+using FluentValidation.Validators;
 
 namespace ExpressYourself.Api.Middleware;
 
@@ -13,19 +14,25 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
         }
         catch (InvalidIpAddressException ex)
         {
-            await Write(context, StatusCodes.Status400BadRequest, ex.Message);
+            await Write(context, StatusCodes.Status400BadRequest, ex.ErrorCode.ToString());
         }
         catch (Ip2cContractException ex)
         {
-            logger.LogWarning(ex, "ip2c contract violation");
-            await Write(context, StatusCodes.Status502BadGateway,
-                "Upstream geolocation service returned an invalid response.");
+            logger.LogWarning("ip2c contract violation for {Address}: {Body}", ex.Address, ex.ResponseBody);
+            await Write(context, StatusCodes.Status502BadGateway, "The IP information provider returned an unexpected response.");
+        }
+        catch (FluentValidation.ValidationException ex)
+        {
+            await Write(context, StatusCodes.Status400BadRequest,
+                string.Join("; ", ex.Errors.Select(e => e.ErrorMessage)));
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Unhandled exception");
-            await Write(context, StatusCodes.Status500InternalServerError, "An unexpected error occurred.");
+          
+            await Write(context, StatusCodes.Status500InternalServerError, ex.ToString());
         }
+       
     }
 
     private static Task Write(HttpContext context, int status, string message)

@@ -1,7 +1,4 @@
-﻿using ExpressYourself.Application.Common.Dtos;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using ExpressYourself.Application.Dtos;
 
 namespace ExpressYourself.Application.Abstractions
 {

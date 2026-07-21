@@ -1,7 +1,6 @@
 ﻿using ExpressYourself.Domain.Exceptions.IpExceptions;
 using ExpressYourself.Domain.Values;
 
-using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Sockets;
 
@@ -10,11 +9,11 @@ namespace ExpressYourself.Domain.Entities
     public class Ip
     {
         public string Address { get; } //primary key
-        public CountryTwoLetterCode? CountryTwoLetterCode { get; private set; } //fk apo country *could be null*
+        public CountryTwoLetterCode? CountryTwoLetterCode { get; private set; } //Stayed the same for encapsulation
         public DateTime LastUpdatedAt { get; private set; }
+   
 
-
-        private Ip(){ } //ef core DONT CHANGE IT AND DONT 
+        private Ip(){ } //F Core requires this for materialization  do not remove, do not add logic
 
         private Ip(string address, CountryTwoLetterCode? countrytwolettercode, DateTime lastupdatedat) // constructor
         {
@@ -35,7 +34,7 @@ namespace ExpressYourself.Domain.Entities
 
         public void UpdateCountry(CountryTwoLetterCode? newCountry)
         {
-            CountryTwoLetterCode = newCountry; // input au => AU
+            CountryTwoLetterCode = newCountry;
             LastUpdatedAt = DateTime.UtcNow;
         }
 

@@ -1,25 +1,36 @@
+using ExpressYourself.Api.Middleware;
+using ExpressYourself.Application;
 using ExpressYourself.Infrastructure;
-
 using ExpressYourself.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddOpenApi();                      
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure();
 
 
+var connection_string = builder.Configuration.GetConnectionString("Connection")
+    ?? throw new InvalidOperationException("Connection String Connections is not configured.");
+
 builder.Services.AddDbContext<ExpressYourselfDbContext>(opt =>
-    opt.UseSqlServer(builder.Configuration.GetConnectionString("Connection")));
+    opt.UseSqlServer(connection_string));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(opt =>
+        opt.SwaggerEndpoint("/openapi/v1.json", "ExpressYourself API"));
 }
 
-app.UseHttpsRedirection();
+app.UseMiddleware<ExceptionHandlingMiddleware>();    
 
+app.MapControllers();                                 
 
 app.Run();
+
+public partial class Program;
