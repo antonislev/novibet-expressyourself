@@ -15,15 +15,12 @@ public sealed class IpsController : ControllerBase
         _sender = sender;
     }
 
-    
-    [HttpGet("{address}")]
-    public async Task<IActionResult> Get(string address, CancellationToken ct)
-    {
-        var info = await _sender.Send(new LookupIpQuery(address), ct);
 
-        return info.TwoLetterCode is null
-            ? NotFound()
-            : Ok(new { info.CountryName, info.TwoLetterCode, info.ThreeLetterCode });
+    [HttpPost("{address}")]
+    public async Task<IActionResult> Post(string address, CancellationToken ct)
+    {
+        await _sender.Send(new PersistIpCommand(address), ct);
+        return Ok();
     }
 
 
