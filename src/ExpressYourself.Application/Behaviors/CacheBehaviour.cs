@@ -1,9 +1,10 @@
 ﻿using ExpressYourself.Application.Abstractions;
 using ExpressYourself.Application.Dtos;
+using ExpressYourself.Application.Caching;
 using ExpressYourself.Application.Ips;
 using MediatR;
 
-namespace ExpressYourself.Infrastructure.Caching;
+namespace ExpressYourself.Application.Behaviors;
 
 public sealed class CachingBehavior(ICacheStore cache, CacheOptions options)
     : IPipelineBehavior<LookupIpQuery, IpInfoDto>
