@@ -1,49 +1,46 @@
 ﻿using ExpressYourself.Application.Abstractions;
 using ExpressYourself.Application.Dtos;
+using ExpressYourself.Domain.Values;
 using ExpressYourself.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
-namespace ExpressYourself.Infrastructure.Peristence
+namespace ExpressYourself.Infrastructure.Persistence;
+
+public class IpReportReader : IIpReportRepository
 {
-    public class IpReportReader : IIpReportRepository
+    private readonly ExpressYourselfDbContext _db;
+    public IpReportReader(ExpressYourselfDbContext db)
     {
-        //Ftiaxnoume to IIpRespository me to efcore
-        private readonly ExpressYourselfDbContext _db;
-        public IpReportReader(ExpressYourselfDbContext db)
-        {
-            _db = db;
-        }
-        //Ftiaxnoume to report 'Poses ip exei kathe xora kai pote egine teleytaia fora update"
-        public async Task<IReadOnlyList<CountryInfoDto>> GetCountryReportAsync(
-            IReadOnlyCollection<string>? countryTwoLetterCode
-            )
-        {
-            //joins kathe ip me thn xora tou.to AsNoTracking to xrisimopoioume giati den tha kanoume 
-            //kapoia allagi kai etsi glytonoume to kostos tou tracking.Mexri edo to
-            //query einai IQueryable kai den exei paei sthn vasi
-            var q = from ip in _db.IpAddresses.AsNoTracking()
-                    join country in _db.Countries.AsNoTracking()
-                    on ip.CountryTwoLetterCode equals country.TwoLetterCode
-                    select new { ip, country };
-            //kanoume apply to proairetiko filtro xoras 
-            if (countryTwoLetterCode is { Count: > 0 })
-            {
-                q = q.Where(x => countryTwoLetterCode.Contains(x.country.TwoLetterCode.Value));
-            }
-            //omadopoihsh ana xora kai ypologismos ton stroixeion
-            var report = await q.GroupBy(x => x.country.CountryName)
-                    .Select(g => new CountryInfoDto(
-                     g.Key,
-                     g.Count(),
-                    g.Max(x => x.ip.LastUpdatedAt)))
-                        .ToListAsync();
-            //to ToListAsync einai ayto pou kanei execute to query
-            return report;
+        _db = db;
+    }
 
+    public async Task<IReadOnlyList<CountryInfoDto>> GetCountryReportAsync(
+        IReadOnlyCollection<string>? countryTwoLetterCode)
+    {
+        var q = from ip in _db.IpAddresses.AsNoTracking()
+                join country in _db.Countries.AsNoTracking()
+                    on ip.CountryTwoLetterCode equals country.TwoLetterCode
+                select new { ip, country };
+
+        if (countryTwoLetterCode is { Count: > 0 })
+        {
+            // metatrepw se value objects OUTSIDE tou query.
+            // Το EF implements converter se kathe stixio = IN ('GR','IT').
+            // ara den xreiazetai .Value in LINQ .
+            var codes = countryTwoLetterCode
+                .Where(c => c.Length == 2 && c.All(char.IsAsciiLetterUpper))   // guard: not accepted = ignored
+                .Select(CountryTwoLetterCode.Create)
+                .ToList();
+
+            q = q.Where(x => codes.Contains(x.country.TwoLetterCode));
         }
+
+        return await q
+            .GroupBy(x => x.country.CountryName)
+            .Select(g => new CountryInfoDto(
+                g.Key,
+                g.Count(),
+                g.Max(x => x.ip.LastUpdatedAt)))
+            .ToListAsync();
     }
 }

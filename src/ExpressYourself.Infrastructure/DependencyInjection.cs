@@ -4,7 +4,6 @@ using ExpressYourself.Application.Ips;
 using ExpressYourself.Application.Services;
 using ExpressYourself.Infrastructure.Caching;
 using ExpressYourself.Infrastructure.Ip2c;
-using ExpressYourself.Infrastructure.Peristence;
 using ExpressYourself.Infrastructure.Persistence;
 using ExpressYourself.Infrastructure.Persistence.Commands;
 using MediatR;
@@ -20,7 +19,6 @@ public static class DependencyInjection
         services.AddSingleton(new CacheOptions());
         services.AddSingleton<ICacheStore, MemoryCacheStore>();
         services.AddScoped<IIpReportRepository, IpReportReader>();
-        services.AddScoped<IIpReportRepository, ReportService>();
         services.AddHttpClient<IIpSource, Ip2cLookup>(c =>
         {
             c.BaseAddress = new Uri("https://ip2c.org/");
