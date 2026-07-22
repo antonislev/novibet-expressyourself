@@ -2,7 +2,6 @@
 using ExpressYourself.Application.Dtos;
 using ExpressYourself.Application.Reports;
 using MediatR;
-using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Mvc;
 namespace ExpressYourself.Api.Controllers
 {
@@ -17,7 +16,7 @@ namespace ExpressYourself.Api.Controllers
             _medaitor = mediator;
             _ipRepositoryMatrix = ipRepositoryMatrix;
         }
-        [HttpPost("Report")]
+        [HttpGet()]
         public async Task<ActionResult<IReadOnlyList<CountryInfoDto>>> Get(
             [FromQuery] string[]? countryCodes,
             CancellationToken cancellationToken)
