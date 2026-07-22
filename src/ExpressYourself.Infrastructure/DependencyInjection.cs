@@ -1,13 +1,8 @@
 ﻿using ExpressYourself.Application.Abstractions;
-using ExpressYourself.Application.Dtos;
-using ExpressYourself.Application.Ips;
-using ExpressYourself.Application.Behaviors;
 using ExpressYourself.Infrastructure.Caching;
-using ExpressYourself.Application.Caching;
 using ExpressYourself.Infrastructure.Ip2c;
 using ExpressYourself.Infrastructure.Persistence;
 using ExpressYourself.Infrastructure.Persistence.Commands;
-using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ExpressYourself.Infrastructure;
@@ -17,7 +12,6 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
         services.AddMemoryCache();
-        services.AddSingleton(new CacheOptions());
         services.AddSingleton<ICacheStore, MemoryCacheStore>();
 
         services.AddHttpClient<IIpSource, Ip2cLookup>(c =>
@@ -27,10 +21,7 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IIpAddressReader, IpAddressReader>();
-        services.AddScoped<IIpAdressPersistence, IpAdressPersistence>();   // raw (χωρίς caching decorator)
-
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(LookupIpQuery).Assembly));
-        services.AddScoped<IPipelineBehavior<LookupIpQuery, IpInfoDto>, CachingBehavior>();
+        services.AddScoped<IIpAdressPersistence, IpAdressPersistence>();
 
         return services;
     }
