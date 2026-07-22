@@ -1,7 +1,6 @@
 ﻿using ExpressYourself.Application.Abstractions;
 using ExpressYourself.Application.Dtos;
 using ExpressYourself.Application.Ips;
-using ExpressYourself.Application.Services;
 using ExpressYourself.Infrastructure.Caching;
 using ExpressYourself.Infrastructure.Ip2c;
 using ExpressYourself.Infrastructure.Persistence;

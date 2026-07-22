@@ -17,7 +17,7 @@ namespace ExpressYourself.Api.Controllers
             _medaitor = mediator;
             _ipRepositoryMatrix = ipRepositoryMatrix;
         }
-        [HttpPost("Report")]
+        [HttpGet("Report")]
         public async Task<ActionResult<IReadOnlyList<CountryInfoDto>>> Get(
             [FromQuery] string[]? countryCodes,
             CancellationToken cancellationToken)
