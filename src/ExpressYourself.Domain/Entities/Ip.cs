@@ -11,11 +11,9 @@ namespace ExpressYourself.Domain.Entities
         public string Address { get; } //primary key
         public CountryTwoLetterCode? CountryTwoLetterCode { get; private set; } //Stayed the same for encapsulation
         public DateTime LastUpdatedAt { get; private set; }
-   
-
         private Ip(){ } //F Core requires this for materialization  do not remove, do not add logic
 
-        private Ip(string address, CountryTwoLetterCode? countrytwolettercode, DateTime lastupdatedat) // constructor
+        private Ip(string address, CountryTwoLetterCode? countrytwolettercode, DateTime lastupdatedat)
         {
             Address = address;
             CountryTwoLetterCode = countrytwolettercode;
@@ -30,12 +28,6 @@ namespace ExpressYourself.Domain.Entities
 
             return new Ip(address, countrytwolettercode, DateTime.UtcNow);
 
-        }
-
-        public void UpdateCountry(CountryTwoLetterCode? newCountry)
-        {
-            CountryTwoLetterCode = newCountry;
-            LastUpdatedAt = DateTime.UtcNow;
         }
 
         private static bool IsValidIpv4Address(string? address)
