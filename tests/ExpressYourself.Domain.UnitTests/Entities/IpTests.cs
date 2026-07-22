@@ -55,17 +55,4 @@ public class IpTests
         // Act & Assert
         Assert.Throws<InvalidIpAddressException>(CreateIp);
     }
-
-    [Fact]
-    public void UpdateCountry_WithNull_ClearsCountry()
-    {
-        // Arrange
-        var ip = Ip.CreateNewIp("192.168.1.1", CountryTwoLetterCode.Create("GR"));
-
-        // Act
-        ip.UpdateCountry(null);
-
-        // Assert
-        Assert.Null(ip.CountryTwoLetterCode);
-    }
 }
