@@ -23,11 +23,9 @@ public sealed class IpsController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> Post([FromBody] IpInfoRequest request, CancellationToken ct)
+    public async Task<IActionResult> Post([FromBody] PersistIpCommand command, CancellationToken ct)
     {
-        await _sender.Send(new PersistIpCommand(
-            request.Address, request.TwoLetterCode,
-            request.ThreeLetterCode, request.CountryName), ct);
+        await _sender.Send(command, ct);
         return Ok();
     }
 }

@@ -1,15 +1,5 @@
 ﻿using ExpressYourself.Application.Abstractions;
-using MediatR;
-
-namespace ExpressYourself.Application.Commands
-{
-    public sealed record PersistIpCommand(
-        string Address,
-        string TwoLetterCode,
-        string ThreeLetterCode,
-        string CountryName
-    ) : IRequest;
-}using ExpressYourself.Application.Dtos;
+using ExpressYourself.Application.Dtos;
 using MediatR;
 
 namespace ExpressYourself.Application.Ips;
