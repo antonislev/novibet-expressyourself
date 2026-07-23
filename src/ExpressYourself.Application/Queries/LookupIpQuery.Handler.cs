@@ -1,32 +1,49 @@
 ﻿using ExpressYourself.Application.Abstractions;
 using ExpressYourself.Application.Dtos;
 using MediatR;
+using ExpressYourself.Domain.Entities;
+using ExpressYourself.Domain.Values;
+
 
 namespace ExpressYourself.Application.Ips;
 
 public sealed class LookupIpQueryHandler : IRequestHandler<LookupIpQuery, IpInfoDto>
 {
-    private readonly IIpAddressReader _reader;
-    private readonly IIpSource _source;
+    private readonly IIpSource _ip2cClient;
     private readonly IIpAdressPersistence _persistence;
+    private readonly ICountryFinder _countryFinder;
+    private readonly ICountryAddStore _countryAddStore;
+
 
     public LookupIpQueryHandler(
-        IIpAddressReader reader,
-        IIpSource source,
-        IIpAdressPersistence persistence)
+        IIpSource ip2cClient,
+        IIpAdressPersistence persistence,
+        ICountryFinder countryFinder,
+        ICountryAddStore countryAddStore)
     {
-        _reader = reader;
-        _source = source;
+        _ip2cClient = ip2cClient;
         _persistence = persistence;
+        _countryFinder = countryFinder;
+        _countryAddStore = countryAddStore;
     }
 
-    public async Task<IpInfoDto> Handle(LookupIpQuery request, CancellationToken ct)
+    public async Task<IpInfoDto> Handle(LookupIpQuery query, CancellationToken ct)
     {
-        var local = await _reader.FindAsync(request.Address, ct);   // miss = null
-        if (local is not null) return local;
+        var resolved = await _ip2cClient.LookupAsync(query.Address, ct);
 
-        var resolved = await _source.LookupAsync(request.Address, ct);
-        await _persistence.Persist(resolved!, ct);
-        return resolved!;
+        if (resolved.TwoLetterCode is null)
+            return resolved;
+
+        var countryId = CountryTwoLetterCode.Create(resolved.TwoLetterCode);
+        var found = await _countryFinder.FindByCodeAsync(countryId , ct);
+
+        if (found is null){
+            var newCountry = Country.CreateNewCountry(resolved.TwoLetterCode , resolved.ThreeLetterCode! , resolved.CountryName!);
+            await _countryAddStore.AddAsync(newCountry , ct);
+        }
+
+        var newIP = Ip.CreateNewIp(resolved.Address , countryId);
+        await _persistence.Persist(newIP , ct);
+        return resolved;
     }
 }
