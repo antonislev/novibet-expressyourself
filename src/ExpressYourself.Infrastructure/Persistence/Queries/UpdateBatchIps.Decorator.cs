@@ -1,6 +1,6 @@
 using ExpressYourself.Application.Abstractions;
 using ExpressYourself.Application.Dtos;
-using ExpressYourself.Infrastructure.Caching;
+using ExpressYourself.Application.Caching;
 
 namespace ExpressYourself.Infrastructure.Persistence.Jobs
 {

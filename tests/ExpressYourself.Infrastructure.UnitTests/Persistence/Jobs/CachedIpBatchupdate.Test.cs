@@ -2,7 +2,7 @@ using ExpressYourself.Api.IntegrationTests;
 using ExpressYourself.Application.Abstractions;
 using ExpressYourself.Application.Dtos;
 using ExpressYourself.Domain.Entities;
-using ExpressYourself.Infrastructure.Caching;
+using ExpressYourself.Application.Caching;
 using ExpressYourself.Infrastructure.Context;
 using ExpressYourself.Infrastructure.Persistence.Jobs;
 using Microsoft.EntityFrameworkCore;
