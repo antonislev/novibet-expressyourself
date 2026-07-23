@@ -1,10 +1,6 @@
 using ExpressYourself.Domain.Entities;
 using ExpressYourself.Infrastructure.Context;
-using ExpressYourself.Application.Dtos;
 using ExpressYourself.Application.Abstractions;
-using System.Net;
-using ExpressYourself.Domain.Values;
-
 namespace ExpressYourself.Infrastructure.Persistence.Commands;
 
 public class IpAdressPersistence : IIpAdressPersistence
@@ -14,26 +10,9 @@ public class IpAdressPersistence : IIpAdressPersistence
     {
         _db = db;
     }
-    public async Task Persist(IpInfoDto ipRequest , CancellationToken ct)
+    public async Task Persist(Ip ip, CancellationToken ct)
     {
-        if (ipRequest.TwoLetterCode is null)
-            return;
-
-        var twoLetterCodecode = CountryTwoLetterCode.Create(ipRequest.TwoLetterCode);
-        var country = _db.Countries.FirstOrDefault(c => c.TwoLetterCode == twoLetterCodecode);
-
-        if (country is null)
-        {
-            var newCountry = Country.CreateNewCountry(
-                ipRequest.TwoLetterCode,
-                ipRequest.ThreeLetterCode!,
-                ipRequest.CountryName!);
-
-            await _db.Countries.AddAsync(newCountry , ct);
-        }
-
-        var newIp = Ip.CreateNewIp(ipRequest.Address, twoLetterCodecode);
-        await _db.IpAddresses.AddAsync(newIp , ct);
+        await _db.IpAddresses.AddAsync(ip, ct);
         await _db.SaveChangesAsync(ct);
     }
 }
