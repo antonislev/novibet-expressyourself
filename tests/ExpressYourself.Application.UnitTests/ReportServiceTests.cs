@@ -30,7 +30,7 @@ public class CountryReportQueryHandlerTests
             new(italy.CountryName, 3, lastUpdatedItaly)
         };
         _ipRepositoryMock
-            .Setup(r => r.GetCountryReportAsync(null))
+            .Setup(r => r.GetCountryReportAsync(null, It.IsAny<CancellationToken>()))
             .ReturnsAsync(expected);
 
         var query = new CountryReportQuery(null);
@@ -40,7 +40,7 @@ public class CountryReportQueryHandlerTests
 
         // Assert
         result.Should().BeEquivalentTo(expected);
-        _ipRepositoryMock.Verify(r => r.GetCountryReportAsync(null), Times.Once);
+        _ipRepositoryMock.Verify(r => r.GetCountryReportAsync(null, It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -49,7 +49,7 @@ public class CountryReportQueryHandlerTests
         // Arrange
         var requestedCodes = new[] { "JP" };
         _ipRepositoryMock
-            .Setup(r => r.GetCountryReportAsync(requestedCodes))
+            .Setup(r => r.GetCountryReportAsync(requestedCodes, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new List<CountryInfoDto>());
 
         var query = new CountryReportQuery(requestedCodes);

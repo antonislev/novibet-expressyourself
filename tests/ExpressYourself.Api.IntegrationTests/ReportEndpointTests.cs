@@ -18,7 +18,7 @@ public class ReportEndpointTests : IClassFixture<ApiFactory>
     [Fact]
     public async Task Get_Report_Returns200WithCountryData()
     {
-        var res = await _client.GetAsync("/api/Report/Report");
+        var res = await _client.GetAsync("/api/Report");
 
         Assert.Equal(HttpStatusCode.OK, res.StatusCode);
         var dto = await res.Content.ReadFromJsonAsync<List<CountryInfoDto>>();
@@ -28,7 +28,7 @@ public class ReportEndpointTests : IClassFixture<ApiFactory>
     [Fact]
     public async Task Get_ReportWithCountryCodes_ReturnsOnlyRequestedCountries()
     {
-        var res = await _client.GetAsync("/api/Report/Report?countryCodes=US");
+        var res = await _client.GetAsync("/api/Report?countryCodes=US");
 
         Assert.Equal(HttpStatusCode.OK, res.StatusCode);
         var dto = await res.Content.ReadFromJsonAsync<List<CountryInfoDto>>();
@@ -39,7 +39,7 @@ public class ReportEndpointTests : IClassFixture<ApiFactory>
     [Fact]
     public async Task Get_ReportWithUnknownCountryCode_ReturnsEmptyList()
     {
-        var res = await _client.GetAsync("/api/Report/Report?countryCodes=ZZ");
+        var res = await _client.GetAsync("/api/Report?countryCodes=ZZ");
 
         Assert.Equal(HttpStatusCode.OK, res.StatusCode);
         var dto = await res.Content.ReadFromJsonAsync<List<CountryInfoDto>>();

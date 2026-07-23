@@ -15,7 +15,7 @@ public class IpReportReader : IIpReportRepository
     }
 
     public async Task<IReadOnlyList<CountryInfoDto>> GetCountryReportAsync(
-        IReadOnlyCollection<string>? countryTwoLetterCode)
+        IReadOnlyCollection<string>? countryTwoLetterCode, CancellationToken cancellationToken = default)
     {
         var q = from ip in _db.IpAddresses.AsNoTracking()
                 join country in _db.Countries.AsNoTracking()
@@ -41,6 +41,6 @@ public class IpReportReader : IIpReportRepository
                 g.Key,
                 g.Count(),
                 g.Max(x => x.ip.LastUpdatedAt)))
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
     }
 }

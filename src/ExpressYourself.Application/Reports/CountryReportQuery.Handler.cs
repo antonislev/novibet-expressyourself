@@ -21,7 +21,7 @@ namespace ExpressYourself.Application.Reports
             CountryReportQuery request,
             CancellationToken cancellationToken)
         {
-            return _reportRepository.GetCountryReportAsync(request.CountryCodes);
+            return _reportRepository.GetCountryReportAsync(request.CountryCodes, cancellationToken);
         }
     }
 }
