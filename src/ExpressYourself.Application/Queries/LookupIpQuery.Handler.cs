@@ -10,6 +10,7 @@ namespace ExpressYourself.Application.Ips;
 public sealed class LookupIpQueryHandler : IRequestHandler<LookupIpQuery, IpInfoDto>
 {
     private readonly IIpSource _ip2cClient;
+    private readonly IIpAddressReader _ipReader;
     private readonly IIpAdressPersistence _persistence;
     private readonly ICountryFinder _countryFinder;
     private readonly ICountryAddStore _countryAddStore;
@@ -18,17 +19,23 @@ public sealed class LookupIpQueryHandler : IRequestHandler<LookupIpQuery, IpInfo
     public LookupIpQueryHandler(
         IIpSource ip2cClient,
         IIpAdressPersistence persistence,
+        IIpAddressReader ipReader,
         ICountryFinder countryFinder,
         ICountryAddStore countryAddStore)
     {
         _ip2cClient = ip2cClient;
         _persistence = persistence;
+        _ipReader = ipReader;
         _countryFinder = countryFinder;
         _countryAddStore = countryAddStore;
     }
 
     public async Task<IpInfoDto> Handle(LookupIpQuery query, CancellationToken ct)
     {
+        var fromDb = await _ipReader.FindAsync(query.Address, ct);
+            if (fromDb is not null)
+                return fromDb;
+
         var resolved = await _ip2cClient.LookupAsync(query.Address, ct);
 
         if (resolved.TwoLetterCode is null)
