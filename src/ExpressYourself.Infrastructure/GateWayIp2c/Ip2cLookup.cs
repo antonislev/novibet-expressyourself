@@ -6,7 +6,7 @@ namespace ExpressYourself.Infrastructure.Ip2c;
 
 public sealed class Ip2cLookup(HttpClient http) : IIpSource
 {
-    public async Task<IpInfoDto?> LookupAsync(string address, CancellationToken ct = default)
+    public async Task<IpInfoDto> LookupAsync(string address, CancellationToken ct = default)
     {
         using var response = await http.GetAsync(address, ct);   // BaseAddress = https://ip2c.org/
         response.EnsureSuccessStatusCode();
