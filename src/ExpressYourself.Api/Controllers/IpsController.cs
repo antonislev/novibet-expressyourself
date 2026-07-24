@@ -1,4 +1,4 @@
-﻿using ExpressYourself.Application.Ips;
+﻿using ExpressYourself.Application.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -25,8 +25,4 @@ public sealed class IpsController : ControllerBase
             ? NotFound()
             : Ok(new { info.CountryName, info.TwoLetterCode, info.ThreeLetterCode });
     }
-
-
-
-
 }
