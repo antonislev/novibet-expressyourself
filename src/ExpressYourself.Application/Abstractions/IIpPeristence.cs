@@ -1,7 +1,7 @@
-using ExpressYourself.Application.Dtos;
+using ExpressYourself.Domain.Entities;
 namespace ExpressYourself.Application.Abstractions;
 
 public interface IIpAdressPersistence
 {
-    Task Persist(IpInfoDto ipRequest , CancellationToken ct);
+    Task Persist(Ip ip, CancellationToken ct);
 }
