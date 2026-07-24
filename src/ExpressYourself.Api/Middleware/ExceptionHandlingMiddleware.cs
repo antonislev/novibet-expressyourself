@@ -24,7 +24,7 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
         catch (FluentValidation.ValidationException ex)
         {
             await Write(context, StatusCodes.Status400BadRequest,
-                string.Join("; ", ex.Errors.Select(e => e.ErrorMessage)));
+            string.Join("; ", ex.Errors.Select(e => e.ErrorMessage)));
         }
         catch (Exception ex)
         {

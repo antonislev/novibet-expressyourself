@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace ExpressYourself.Infrastructure.Caching
+namespace ExpressYourself.Application.Caching
 {
     public sealed class CacheOptions
     {

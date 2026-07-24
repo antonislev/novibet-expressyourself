@@ -32,6 +32,7 @@
     <ProjectReference Include="..\..\src\ExpressYourself.Infrastructure\ExpressYourself.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\ExpressYourself.Application\ExpressYourself.Application.csproj" />
     <ProjectReference Include="..\..\src\ExpressYourself.Domain\ExpressYourself.Domain.csproj" />
+	  <ProjectReference Include="..\ExpressYourself.Api.IntegrationTests\ExpressYourself.Api.IntegrationTests.csproj" />
   </ItemGroup>
 
 </Project>
