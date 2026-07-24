@@ -21,10 +21,11 @@ namespace ExpressYourself.Infrastructure.Persistence.Queries
         {
             return await _dbContext.IpAddresses
                 .AsNoTracking()
+                .AsNoTracking()
                 .OrderBy(ip => ip.Address)
-                .Skip(page * pageSize) 
-                .Take(pageSize)
-                .ToListAsync(cancellationToken);
+                 .Skip(page * pageSize)
+                  .Take(pageSize)
+                  .ToListAsync(cancellationToken);
         }
     }
 }
