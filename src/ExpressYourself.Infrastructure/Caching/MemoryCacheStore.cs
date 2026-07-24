@@ -5,28 +5,47 @@ using Microsoft.Extensions.Logging;
 
 namespace ExpressYourself.Infrastructure.Caching;
 
-public sealed class MemoryCacheStore(IMemoryCache cache, ILogger<MemoryCacheStore> logger) : ICacheStore
+//public sealed class MemoryCacheStore(IMemoryCache cache, ILogger<MemoryCacheStore> logger) : ICacheStore
+//{
+//    public IpInfoDto? Get(string ip)
+//    {
+//        if (cache.TryGetValue(ip, out IpInfoDto? info))
+//        {
+//            logger.LogInformation("Cache hit for {Ip}", ip);
+//            return info;
+//        }
+
+//        logger.LogInformation("Cache miss for {Ip}", ip);
+//        return null;
+//    }
+//    public void Set(string ip, IpInfoDto info, TimeSpan ttl)
+//    {
+//        cache.Set(ip, info, ttl);
+//        logger.LogInformation("Cached {Ip} with TTL {Ttl}", ip, ttl);
+//    }
+
+//    public void Evict(string ip)
+//    {
+//        cache.Remove(ip);
+//        logger.LogDebug("Evicted {Ip} from cache", ip);
+//    }
+//}
+
+
+public class MemoryCacheStore : ICache
 {
-    public IpInfoDto? Get(string ip)
-    {
-        if (cache.TryGetValue(ip, out IpInfoDto? info))
-        {
-            logger.LogInformation("Cache hit for {Ip}", ip);
-            return info;
-        }
+    private readonly IMemoryCache _cache;
 
-        logger.LogInformation("Cache miss for {Ip}", ip);
-        return null;
-    }
-    public void Set(string ip, IpInfoDto info, TimeSpan ttl)
+    public MemoryCacheStore(IMemoryCache cache) => _cache = cache;
+
+    public void Remove(string key)
     {
-        cache.Set(ip, info, ttl);
-        logger.LogInformation("Cached {Ip} with TTL {Ttl}", ip, ttl);
+        _cache.Remove(key);
     }
 
-    public void Evict(string ip)
+    public void Set<T>(string key, T value, TimeSpan ttl)
     {
-        cache.Remove(ip);
-        logger.LogDebug("Evicted {Ip} from cache", ip);
+        _cache.Set(key, value, ttl);
     }
+    public bool TryGet<T>(string key, out T? value) => _cache.TryGetValue(key, out value);
 }
