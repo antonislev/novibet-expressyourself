@@ -1,6 +1,6 @@
 ﻿using ExpressYourself.Application.Abstractions;
 using ExpressYourself.Application.Dtos;
-using ExpressYourself.Application.Ips;
+using ExpressYourself.Application.Queries;
 using ExpressYourself.Domain.Entities;
 using ExpressYourself.Domain.Values;
 using Moq;

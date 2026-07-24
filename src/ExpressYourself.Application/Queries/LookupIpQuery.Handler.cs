@@ -5,7 +5,7 @@ using ExpressYourself.Domain.Entities;
 using ExpressYourself.Domain.Values;
 
 
-namespace ExpressYourself.Application.Ips;
+namespace ExpressYourself.Application.Queries;
 
 public sealed class LookupIpQueryHandler : IRequestHandler<LookupIpQuery, IpInfoDto>
 {

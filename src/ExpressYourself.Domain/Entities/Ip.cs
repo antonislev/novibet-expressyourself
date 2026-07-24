@@ -27,7 +27,12 @@ namespace ExpressYourself.Domain.Entities
                 throw new InvalidIpAddressException(address);
 
             return new Ip(address, countrytwolettercode, DateTime.UtcNow);
+        }
 
+        public void Update(CountryTwoLetterCode? countrytwolettercode)
+        {
+            CountryTwoLetterCode = countrytwolettercode;
+            LastUpdatedAt = DateTime.UtcNow;
         }
 
         private static bool IsValidIpv4Address(string? address)

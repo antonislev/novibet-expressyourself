@@ -1,5 +1,4 @@
 ﻿using ExpressYourself.Application.Dtos;
-
 namespace ExpressYourself.Application.Abstractions;
 
 public interface ICacheStore

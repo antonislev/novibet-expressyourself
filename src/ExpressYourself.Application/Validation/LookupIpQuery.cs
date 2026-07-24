@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace ExpressYourself.Application.Ips;
+namespace ExpressYourself.Application.Queries;
 
 public sealed class LookupIpQueryValidator : AbstractValidator<LookupIpQuery>
 {
