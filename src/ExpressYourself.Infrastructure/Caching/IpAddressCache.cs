@@ -1,16 +1,15 @@
-﻿
-using ExpressYourself.Application.Abstractions;
+﻿using ExpressYourself.Application.Abstractions;
 using ExpressYourself.Application.Caching;
-using ExpressYourself.Application.Dtos;
+using ExpressYourself.Domain.Entities;
 using System.Diagnostics.CodeAnalysis;
 
 namespace ExpressYourself.Infrastructure.Caching
 {
     public interface IIpAddressCache
     {
-        void AddOrUpdateIp(IpInfoDto ipInfoDto);
+        void AddOrUpdateIp(Ip ip);
         void RemoveIp(string address);
-        bool TryGetIp(string address, [NotNullWhen(true)] out IpInfoDto? ipInfoDto);
+        bool TryGetIp(string address, [NotNullWhen(true)] out Ip? ip);
     }
 
     public class IpAddressCache : IIpAddressCache
@@ -24,23 +23,14 @@ namespace ExpressYourself.Infrastructure.Caching
             _cache = cache;
             _cacheoptions = options;
         }
-        public void AddOrUpdateIp(IpInfoDto ipInfoDto)
-        {
-            var ttl = ipInfoDto.TwoLetterCode is null
-                ? _cacheoptions.NegativeTtl : _cacheoptions.PositiveTtl;
 
-            var key = GetHashKey(ipInfoDto.Address);
+        public void AddOrUpdateIp(Ip ip) =>
+            _cache.Set(GetHashKey(ip.Address), ip, _cacheoptions.PositiveTtl);
 
-            _cache.Set(key, ipInfoDto, ttl);
-        }
+        public void RemoveIp(string address) => _cache.Remove(GetHashKey(address));
 
-        public void RemoveIp(string address)
-        {
-            _cache.Remove(GetHashKey(address));
-        }
-
-        public bool TryGetIp(string address, [NotNullWhen(true)] out IpInfoDto? ipInfoDto)
-            => _cache.TryGet(GetHashKey(address), out ipInfoDto);
+        public bool TryGetIp(string address, [NotNullWhen(true)] out Ip? ip)
+            => _cache.TryGet(GetHashKey(address), out ip) && ip is not null;
 
         private string GetHashKey(string address) => $"{key}{address}";
     }
