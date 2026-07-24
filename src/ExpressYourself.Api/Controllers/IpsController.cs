@@ -25,8 +25,4 @@ public sealed class IpsController : ControllerBase
             ? NotFound()
             : Ok(new { info.CountryName, info.TwoLetterCode, info.ThreeLetterCode });
     }
-
-
-
-
 }

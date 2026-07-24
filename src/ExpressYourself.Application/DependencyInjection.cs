@@ -26,6 +26,7 @@ public static class DependencyInjection
         // Closed behavior: caching ΜΟΝΟ only gia LookupIpQuery
         services.AddScoped<IPipelineBehavior<LookupIpQuery, IpInfoDto>, CachingBehavior>();
 
+
         return services;
     }
 }
