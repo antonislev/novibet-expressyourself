@@ -1,36 +1,25 @@
-// using ExpressYourself.Application.Abstractions;
-// using ExpressYourself.Application.Dtos;
-// using ExpressYourself.Application.Caching;
+using ExpressYourself.Application.Abstractions;
+using ExpressYourself.Domain.Entities;
+using ExpressYourself.Infrastructure.Caching;
 
-// namespace ExpressYourself.Infrastructure.Persistence.Jobs
-// {
-//     public class CachedIpBatchUpdate : IIpBatchUpdate
-//     {
-//         private readonly IIpBatchUpdate _inner;
-//         private readonly ICacheStore _cache;
-//         private readonly CacheOptions _cacheOptions;
+namespace ExpressYourself.Infrastructure.Persistence.Jobs
+{
+    public class CachedIpBatchUpdate : IIpBatchUpdate
+    {
+        private readonly IIpBatchUpdate _inner;
+        private readonly IIpAddressCache _cache;
 
-//         public CachedIpBatchUpdate(
-//             IIpBatchUpdate inner,
-//             ICacheStore cache,
-//             CacheOptions cacheOptions)
-//         {
-//             _inner = inner;
-//             _cache = cache;
-//             _cacheOptions = cacheOptions;
-//         }
+        public CachedIpBatchUpdate(IIpBatchUpdate inner, IIpAddressCache cache)
+        {
+            _inner = inner;
+            _cache = cache;
+        }
 
-//         public async Task UpdateBatch(IReadOnlyList<IpInfoDto> batchIpsRequest, CancellationToken ct)
-//         {
-//             await _inner.UpdateBatch(batchIpsRequest, ct);
-
-//             foreach (var ip in batchIpsRequest)
-//             {
-//                 var ttl = ip.TwoLetterCode is null
-//                     ? _cacheOptions.NegativeTtl
-//                     : _cacheOptions.PositiveTtl;
-//                 _cache.Set(ip.Address, ip, ttl);
-//             }
-//         }
-//     }
-// }
+        public async Task UpdateBatch(IReadOnlyList<Ip> batch, CancellationToken ct)
+        {
+            await _inner.UpdateBatch(batch, ct);
+            foreach(var c in batch)
+                _cache.AddOrUpdateIp(c);
+        }
+    }
+}
