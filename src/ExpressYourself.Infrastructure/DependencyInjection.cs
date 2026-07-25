@@ -42,8 +42,6 @@ public static class DependencyInjection
         services.AddScoped<IFetchAllIps, FetchAllIps>();
         // country stores (refresh job)
         services.AddScoped<ICountryReadStore, DbCountryReadStore>();
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(LookupIpQuery).Assembly));
-        services.AddScoped<IPipelineBehavior<LookupIpQuery, IpInfoDto>, CachingBehavior>();
 
         //services.AddTransient<IRefreshIpsInfoUseCase, RefreshIpsInfoUseCase>();
 
@@ -64,7 +62,7 @@ public static class DependencyInjection
 
        // });
 
-        services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
+       // services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
 
 
     return services;

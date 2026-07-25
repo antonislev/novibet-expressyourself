@@ -12,20 +12,20 @@ public class InfrastructureModule : Module
         builder.RegisterType<CountriesCache>()
                .As<ICountriesCache>()
                .SingleInstance();
+
+        builder.RegisterType<DbCountryAddStore>()
+                .As<ICountryAddStore>()
+                .InstancePerLifetimeScope();
         builder.RegisterDecorator<CachedCountryAddStore, ICountryAddStore>();
+
         builder.RegisterType<DbCountryBatchWriteStore>()
                .As<ICountryBatchWriteStore>()
                .InstancePerLifetimeScope();
         builder.RegisterDecorator<CachedCountryBatchWriteStore, ICountryBatchWriteStore>();
 
-        builder.RegisterType<DbCountryFinder>()
-               .As<ICountryFinder>()
-               .InstancePerLifetimeScope();
-        builder.RegisterDecorator<CachedCountryFinder, ICountryFinder>();
-
         builder.RegisterType<DbIpBatchUpdate>()
                .As<IIpBatchUpdate>()
                .InstancePerLifetimeScope();
-        builder.RegisterDecorator<CachedIpBatchUpdate, IIpBatchUpdate>();
+       builder.RegisterDecorator<CachedIpBatchUpdate, IIpBatchUpdate>();
     }
 }
