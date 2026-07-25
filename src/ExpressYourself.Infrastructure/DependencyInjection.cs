@@ -23,7 +23,7 @@ public static class DependencyInjection
 {
         services.AddMemoryCache();
         services.AddSingleton<ICache, MemoryCacheStore>();
-
+        services.AddSingleton<ICacheStore, IpInfoCacheStore>();
         //added one time the caches for the countries 
         //services.AddSingleton<ICountriesCache, CountriesCache>();
 
@@ -36,17 +36,12 @@ public static class DependencyInjection
             c.Timeout = TimeSpan.FromSeconds(5);
         });
 
-        services.AddScoped<IIpBatchUpdate, DbIpBatchUpdate>();
+        
         services.AddScoped<IIpAddressReader, IpAddressReader>();
-        services.AddScoped<IIpAdressPersistence, IpAdressPersistence>();
-        services.AddScoped<ICountryAddStore , DbCountryAddStore>();
-        services.AddScoped<ICountryFinder , DbCountryFinder>();
+        services.AddScoped<IIpAdressPersistence, IpAdressPersistence>();        
         services.AddScoped<IFetchAllIps, FetchAllIps>();
-
         // country stores (refresh job)
         services.AddScoped<ICountryReadStore, DbCountryReadStore>();
-        services.AddScoped<ICountryBatchWriteStore, DbCountryBatchWriteStore>();
-
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(LookupIpQuery).Assembly));
         services.AddScoped<IPipelineBehavior<LookupIpQuery, IpInfoDto>, CachingBehavior>();
 
