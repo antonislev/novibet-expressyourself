@@ -10,7 +10,7 @@ using ExpressYourself.Infrastructure.Persistence.Jobs;
 using ExpressYourself.Infrastructure.Persistence.Queries;
 using Microsoft.Extensions.DependencyInjection;
 using ExpressYourself.Application.Dtos;
-using ExpressYourself.Application.UseCase;
+//using ExpressYourself.Application.UseCase;
 using MediatR;
 using Quartz;
 
@@ -50,24 +50,24 @@ public static class DependencyInjection
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(LookupIpQuery).Assembly));
         services.AddScoped<IPipelineBehavior<LookupIpQuery, IpInfoDto>, CachingBehavior>();
 
-        services.AddTransient<IRefreshIpsInfoUseCase, RefreshIpsInfoUseCase>();
+        //services.AddTransient<IRefreshIpsInfoUseCase, RefreshIpsInfoUseCase>();
 
-        services.AddQuartz(q =>
-        {
-            var jobKey = new JobKey(nameof(RefreshIpsInfoQuartzJob));
+        //services.AddQuartz(q =>
+        //{
+        //    var jobKey = new JobKey(nameof(RefreshIpsInfoQuartzJob));
+        //    
+        //    q.AddJob<RefreshIpsInfoQuartzJob>(opts => opts.WithIdentity(jobKey));
             
-            q.AddJob<RefreshIpsInfoQuartzJob>(opts => opts.WithIdentity(jobKey));
-            
-            q.AddTrigger(opts => opts
-                .ForJob(jobKey)
-                .WithIdentity($"{nameof(RefreshIpsInfoQuartzJob)}-trigger")
-                .StartAt(DateTimeOffset.UtcNow.AddSeconds(15))
-                .WithSimpleSchedule(x => x
-                    .WithIntervalInSeconds(40)
-                    .RepeatForever()
-                ));
+        //    q.AddTrigger(opts => opts
+       //         .ForJob(jobKey)
+        //        .WithIdentity($"{nameof(RefreshIpsInfoQuartzJob)}-trigger")
+        //        .StartAt(DateTimeOffset.UtcNow.AddSeconds(15))
+        //        .WithSimpleSchedule(x => x
+         //           .WithIntervalInSeconds(40)
+        //            .RepeatForever()
+       //   ));
 
-        });
+       // });
 
         services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
 
