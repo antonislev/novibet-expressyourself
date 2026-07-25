@@ -6,32 +6,27 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ExpressYourself.Infrastructure.Persistence;
 
-public class IpReportReader : IIpReportRepository
+public sealed class IpReportReader : IIpReportRepository
 {
     private readonly ExpressYourselfDbContext _db;
+
     public IpReportReader(ExpressYourselfDbContext db)
     {
         _db = db;
     }
 
     public async Task<IReadOnlyList<CountryInfoDto>> GetCountryReportAsync(
-        IReadOnlyCollection<string>? countryTwoLetterCode, CancellationToken cancellationToken = default)
+        IReadOnlyCollection<string>? countryTwoLetterCodes, CancellationToken ct)
     {
         var q = from ip in _db.IpAddresses.AsNoTracking()
                 join country in _db.Countries.AsNoTracking()
                     on ip.CountryTwoLetterCode equals country.TwoLetterCode
                 select new { ip, country };
 
-        if (countryTwoLetterCode is { Count: > 0 })
+        if (countryTwoLetterCodes is not null)   // άδειο φίλτρο => κανένα αποτέλεσμα (όχι "όλες")
         {
-            // metatrepw se value objects OUTSIDE tou query.
-            // Το EF implements converter se kathe stixio = IN ('GR','IT').
-            // ara den xreiazetai .Value in LINQ .
-            var codes = countryTwoLetterCode
-                .Where(c => c.Length == 2 && c.All(char.IsAsciiLetterUpper))   // guard: not accepted = ignored
-                .Select(CountryTwoLetterCode.Create)
-                .ToList();
-
+            // Value objects ΕΚΤΟΣ του query -> IN ('GR','IT') μέσω converter.
+            var codes = countryTwoLetterCodes.Select(CountryTwoLetterCode.Create).ToList();
             q = q.Where(x => codes.Contains(x.country.TwoLetterCode));
         }
 
@@ -41,6 +36,6 @@ public class IpReportReader : IIpReportRepository
                 g.Key,
                 g.Count(),
                 g.Max(x => x.ip.LastUpdatedAt)))
-            .ToListAsync(cancellationToken);
+            .ToListAsync(ct);
     }
 }

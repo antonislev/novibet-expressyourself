@@ -1,27 +1,33 @@
 ﻿using ExpressYourself.Application.Abstractions;
 using ExpressYourself.Application.Dtos;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace ExpressYourself.Application.Reports
+namespace ExpressYourself.Application.Reports;
+
+public sealed class CountryReportQueryHandler
+    : IRequestHandler<CountryReportQuery, IReadOnlyList<CountryInfoDto>>
 {
-    public class GetCountryReportQueryHandler
-        : IRequestHandler<CountryReportQuery, IReadOnlyList<CountryInfoDto>>
+    private readonly IIpReportRepository _repository;
+
+    public CountryReportQueryHandler(IIpReportRepository repository)
     {
-        private readonly IIpReportRepository _reportRepository;
+        _repository = repository;
+    }
 
-        public GetCountryReportQueryHandler(IIpReportRepository reportRepository)
-        {
-            _reportRepository = reportRepository ?? throw new ArgumentNullException(nameof(reportRepository));
-        }
+    public Task<IReadOnlyList<CountryInfoDto>> Handle(
+        CountryReportQuery request, CancellationToken ct)
+        => _repository.GetCountryReportAsync(Normalize(request.CountryCodes), ct);
 
-        public Task<IReadOnlyList<CountryInfoDto>> Handle(
-            CountryReportQuery request,
-            CancellationToken cancellationToken)
-        {
-            return _reportRepository.GetCountryReportAsync(request.CountryCodes, cancellationToken);
-        }
+    // null -> null (όλες). Αλλιώς: trim / upper / 2 γράμματα / distinct.
+    private static IReadOnlyCollection<string>? Normalize(IReadOnlyCollection<string>? codes)
+    {
+        if (codes is null) return null;
+
+        return codes
+            .Where(c => !string.IsNullOrWhiteSpace(c))
+            .Select(c => c.Trim().ToUpperInvariant())
+            .Where(c => c.Length == 2 && c.All(char.IsAsciiLetterUpper))
+            .Distinct()
+            .ToList();
     }
 }
