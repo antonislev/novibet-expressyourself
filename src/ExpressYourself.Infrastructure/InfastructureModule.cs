@@ -18,6 +18,11 @@ public class InfrastructureModule : Module
                 .InstancePerLifetimeScope();
         builder.RegisterDecorator<CachedCountryAddStore, ICountryAddStore>();
 
+        builder.RegisterType<DbCountryFinder>()
+                .As<ICountryFinder>()
+                .InstancePerLifetimeScope();
+        builder.RegisterDecorator<CachedCountryFinder, ICountryFinder>();
+
         builder.RegisterType<DbCountryBatchWriteStore>()
                .As<ICountryBatchWriteStore>()
                .InstancePerLifetimeScope();
