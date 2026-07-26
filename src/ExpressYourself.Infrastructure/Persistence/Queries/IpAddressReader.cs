@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ExpressYourself.Infrastructure.Persistence;
 
-public sealed class IpAddressReader(ExpressYourselfDbContext db) : IIpAddressReader
+public sealed class IpAddressReader(ExpressYourselfDbContext db, ICountryFinder countryFinder) : IIpAddressReader
 {
     public async Task<IpInfoDto?> FindAsync(string address, CancellationToken ct)
     {
@@ -16,9 +16,7 @@ public sealed class IpAddressReader(ExpressYourselfDbContext db) : IIpAddressRea
         if (ip.CountryTwoLetterCode is null)
             return new IpInfoDto(address, null, null, null);
 
-        var code = ip.CountryTwoLetterCode.Value;
-        var country = await db.Countries.AsNoTracking()
-            .FirstOrDefaultAsync(c => c.TwoLetterCode == code, ct);
+        var country = await countryFinder.FindByCodeAsync(ip.CountryTwoLetterCode.Value, ct);
 
         return country is null
             ? new IpInfoDto(address, null, null, null)
