@@ -13,7 +13,6 @@ builder.Services.AddOpenApi();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure();
 
-
 var connection_string = builder.Configuration.GetConnectionString("Connection")
     ?? throw new InvalidOperationException("Connection String Connections is not configured.");
 
@@ -21,6 +20,16 @@ builder.Services.AddDbContext<ExpressYourselfDbContext>(opt =>
     opt.UseSqlServer(connection_string));
 builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
 builder.Host.ConfigureContainer<ContainerBuilder>(cb => cb.RegisterModule(new InfrastructureModule()));
+
+
+builder.Host.UseServiceProviderFactory(
+new AutofacServiceProviderFactory());
+builder.Host.ConfigureContainer<ContainerBuilder>(
+    containerBuilder =>{containerBuilder.RegisterModule<InfrastructureModule>();
+    });
+
+
+builder.Logging.AddSimpleConsole(o => o.TimestampFormat = "HH:mm:ss.fff ");
 
 var app = builder.Build();
 
