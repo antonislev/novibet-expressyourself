@@ -16,9 +16,9 @@ namespace ExpressYourself.Infrastructure;
 
 public static class DependencyInjection
 {
-    
+
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
-{
+    {
         services.AddMemoryCache();
         services.AddSingleton<ICacheStore, MemoryCacheStore>(); // anti gia ICacheStore prepei na baloyme ICache
 
@@ -37,8 +37,9 @@ public static class DependencyInjection
         services.AddScoped<IIpBatchUpdate, DbIpBatchUpdate>();
         services.AddScoped<IIpAddressReader, IpAddressReader>();
         services.AddScoped<IIpAdressPersistence, IpAdressPersistence>();
-        services.AddScoped<ICountryAddStore , DbCountryAddStore>();
-        services.AddScoped<ICountryFinder , DbCountryFinder>();
+        services.AddScoped<IIpReportRepository, IpReportReader>();   
+        services.AddScoped<ICountryAddStore, DbCountryAddStore>();
+        services.AddScoped<ICountryFinder, DbCountryFinder>();
         services.AddScoped<IFetchAllIps, FetchAllIps>(); // raw (χωρίς caching decorator)
 
         // country stores (refresh job)
@@ -48,6 +49,6 @@ public static class DependencyInjection
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(LookupIpQuery).Assembly));
         services.AddScoped<IPipelineBehavior<LookupIpQuery, IpInfoDto>, CachingBehavior>();
 
-    return services;
+        return services;
     }
 }
