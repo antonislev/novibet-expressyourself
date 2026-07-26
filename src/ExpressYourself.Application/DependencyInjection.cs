@@ -2,6 +2,7 @@
 using ExpressYourself.Application.Caching;
 using ExpressYourself.Application.Dtos;
 using ExpressYourself.Application.Queries;
+using ExpressYourself.Application.Services;
 using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,6 +26,7 @@ public static class DependencyInjection
 
         // Closed behavior: caching ΜΟΝΟ only gia LookupIpQuery
         services.AddScoped<IPipelineBehavior<LookupIpQuery, IpInfoDto>, CachingBehavior>();
+        services.AddScoped<IIpBatchRefresher , IpBatchRefresher>(); 
 
 
         return services;
