@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;  // ← IDbContextOptionsConfiguration<>
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
 
 namespace ExpressYourself.Api.IntegrationTests;
 
@@ -27,6 +28,9 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
 
             services.AddHttpClient<IIpSource, Ip2cLookup>(c => c.BaseAddress = new Uri("https://ip2c.org/"))
                     .ConfigurePrimaryHttpMessageHandler(() => Ip2c);
+
+            //αφαίρεσε το Quartz
+            services.RemoveAll(typeof(IHostedService));
         });
     }
 }

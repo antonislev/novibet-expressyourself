@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using ExpressYourself.Application.UseCase;
 using MediatR;
 using Quartz;
+using ExpressYourself.Infrastructure.GateWayIp2c;
 
 namespace ExpressYourself.Infrastructure;
 
@@ -29,8 +30,8 @@ public static class DependencyInjection
         services.AddHttpClient<IIpSource, Ip2cLookup>(c =>
         {
             c.BaseAddress = new Uri("https://ip2c.org/");
-            c.Timeout = TimeSpan.FromSeconds(5);
-        });
+        })
+        .AddPolicyHandler(Ip2cResiliencePolicies.Combined()); // to policy retry mas
 
         
         services.AddScoped<IIpAddressReader, IpAddressReader>();
