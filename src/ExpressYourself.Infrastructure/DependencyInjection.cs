@@ -19,7 +19,6 @@ public static class DependencyInjection
     {
         services.AddMemoryCache();
         services.AddSingleton<ICache, MemoryCacheStore>();
-        services.AddSingleton<ICacheStore, IpInfoCacheStore>();
         //added one time the caches for the countries 
         //services.AddSingleton<ICountriesCache, CountriesCache>();
 
