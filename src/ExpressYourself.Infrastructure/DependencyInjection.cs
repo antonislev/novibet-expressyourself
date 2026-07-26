@@ -8,6 +8,7 @@ using ExpressYourself.Infrastructure.Persistence.Queries;
 using Microsoft.Extensions.DependencyInjection;
 using ExpressYourself.Application.UseCase;
 using MediatR;
+using Quartz;
 using ExpressYourself.Infrastructure.GateWayIp2c;
 
 namespace ExpressYourself.Infrastructure;
