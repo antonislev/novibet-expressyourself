@@ -18,9 +18,9 @@ namespace ExpressYourself.Infrastructure;
 
 public static class DependencyInjection
 {
-    
+
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
-{
+    {
         services.AddMemoryCache();
         services.AddSingleton<ICache, MemoryCacheStore>();
         services.AddSingleton<ICacheStore, IpInfoCacheStore>();
@@ -38,8 +38,12 @@ public static class DependencyInjection
 
         
         services.AddScoped<IIpAddressReader, IpAddressReader>();
-        services.AddScoped<IIpAdressPersistence, IpAdressPersistence>();        
-        services.AddScoped<IFetchAllIps, FetchAllIps>();
+        services.AddScoped<IIpAdressPersistence, IpAdressPersistence>();
+        services.AddScoped<IIpReportRepository, IpReportReader>();   
+        services.AddScoped<ICountryAddStore, DbCountryAddStore>();
+        services.AddScoped<ICountryFinder, DbCountryFinder>();
+        services.AddScoped<IFetchAllIps, FetchAllIps>(); // raw (χωρίς caching decorator)
+
         // country stores (refresh job)
         services.AddScoped<ICountryReadStore, DbCountryReadStore>();
 
@@ -65,6 +69,6 @@ public static class DependencyInjection
        // services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
 
 
-    return services;
+        return services;
     }
 }
