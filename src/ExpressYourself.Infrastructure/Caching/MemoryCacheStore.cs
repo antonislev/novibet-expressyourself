@@ -1,59 +1,43 @@
 ﻿using ExpressYourself.Application.Abstractions;
-using ExpressYourself.Application.Dtos;
+using ExpressYourself.Application.Caching;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 
 namespace ExpressYourself.Infrastructure.Caching;
 
-public sealed class MemoryCacheStore(IMemoryCache cache, ILogger<MemoryCacheStore> logger) : ICacheStore
+public class MemoryCacheStore : ICache
 {
-    public IpInfoDto? Get(string ip)
-    {
-        if (cache.TryGetValue(ip, out IpInfoDto? info))
-        {
-            logger.LogInformation("Cache hit for {Ip}", ip);
-            return info;
-        }
+    private readonly IMemoryCache _cache;
+    private readonly CacheOptions _cacheOptions;
+    private readonly ILogger<MemoryCacheStore> _logger;
 
-        logger.LogInformation("Cache miss for {Ip}", ip);
-        return null;
-    }
-    public void Set(string ip, IpInfoDto info, TimeSpan ttl)
+    public MemoryCacheStore(
+        IMemoryCache cache,
+        CacheOptions options,
+        ILogger<MemoryCacheStore> logger)
     {
-        cache.Set(ip, info, ttl);
-        logger.LogInformation("Cached {Ip} with TTL {Ttl}", ip, ttl);
+        _cache = cache;
+        _cacheOptions = options;
+        _logger = logger;
     }
 
-    public void Evict(string ip)
+    public void Remove(string key)
     {
-        cache.Remove(ip);
-        logger.LogDebug("Evicted {Ip} from cache", ip);
+        _cache.Remove(key);
+        _logger.LogInformation("Cache EVICT {Key}", key);
+    }
+
+    public void Set<T>(string key, T value, TimeSpan? ttl = null)
+    {
+        var effectiveTtl = ttl ?? _cacheOptions.PositiveTtl;
+        _cache.Set(key, value, effectiveTtl);
+        _logger.LogInformation("Cache SET {Key} ttl={Ttl}", key, effectiveTtl);
+    }
+
+    public bool TryGet<T>(string key, out T? value)
+    {
+        var hit = _cache.TryGetValue(key, out value);
+        _logger.LogInformation("Cache {Result} {Key}", hit ? "HIT" : "MISS", key);
+        return hit;
     }
 }
-
-
-//base with the chris new cache 
-
-//public class MemoryCacheStore : ICache
-//{
-//   private readonly IMemoryCache _cache;
-//    private readonly CacheOptions _cacheOptions;
-
-//    public MemoryCacheStore(IMemoryCache cache, CacheOptions options)
-//    {
-//        _cache = cache;
-//        _cacheOptions = options;
-//    }
-
-//    public void Remove(string key) => _cache.Remove(key);
-
-//    public void Set<T>(string key, T value, TimeSpan? ttl = null)
-//    {
-//        _cache.Set(key, value, ttl ?? _cacheOptions.PositiveTtl);
-//    }
-
-//    public bool TryGet<T>(string key, out T? value)
-//    {
-//         return  _cache.TryGetValue(key, out value);
-//    }
-//}
