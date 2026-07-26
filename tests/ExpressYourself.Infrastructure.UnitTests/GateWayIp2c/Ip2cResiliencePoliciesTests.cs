@@ -58,5 +58,31 @@ namespace ExpressYourself.Infrastructure.UnitTests.GateWayIp2c
             Assert.Equal(3, attempts);
             Assert.Equal(HttpStatusCode.OK, result.StatusCode);   // το retry ΕΣΩΣΕ το call
         }
+
+        [Fact(DisplayName = "Hung call gets cut by timeout and retried — succeeds on 2nd attempt")]
+        public async Task Timeout_HungFirstCall_RetriesAndSucceeds()
+        {
+            var attempts = 0;
+            var policy = Ip2cResiliencePolicies.Combined();
+
+            var result = await policy.ExecuteAsync(async ct =>
+            {
+                attempts++;
+
+                if (attempts == 1)
+                {
+                    // 1ο attempt: "κρεμασμένο" call — δεν απαντάει ποτέ μόνο του.
+                    // Το timeout policy θα κάνει cancel το ct στα 10" και θα το κόψει.
+                    await Task.Delay(Timeout.Infinite, ct);
+                }
+
+                // 2ο attempt: το service "συνήλθε" — κανονική απάντηση
+                return new HttpResponseMessage(HttpStatusCode.OK);
+            }, CancellationToken.None);
+
+            // Το retry ΕΣΩΣΕ το call: 2 attempts, επιτυχία, κανένα exception προς τα έξω
+            Assert.Equal(2, attempts);
+            Assert.Equal(HttpStatusCode.OK, result.StatusCode);
+        }
     }
 }
