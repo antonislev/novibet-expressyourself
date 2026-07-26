@@ -3,6 +3,8 @@ using ExpressYourself.Application;
 using ExpressYourself.Infrastructure;
 using ExpressYourself.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
+using Autofac;
+using Autofac.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +19,8 @@ var connection_string = builder.Configuration.GetConnectionString("Connection")
 
 builder.Services.AddDbContext<ExpressYourselfDbContext>(opt =>
     opt.UseSqlServer(connection_string));
+builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
+builder.Host.ConfigureContainer<ContainerBuilder>(cb => cb.RegisterModule(new InfrastructureModule()));
 
 var app = builder.Build();
 

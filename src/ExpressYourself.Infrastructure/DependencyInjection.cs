@@ -10,7 +10,9 @@ using ExpressYourself.Infrastructure.Persistence.Jobs;
 using ExpressYourself.Infrastructure.Persistence.Queries;
 using Microsoft.Extensions.DependencyInjection;
 using ExpressYourself.Application.Dtos;
+//using ExpressYourself.Application.UseCase;
 using MediatR;
+using Quartz;
 
 namespace ExpressYourself.Infrastructure;
 
@@ -20,8 +22,8 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
         services.AddMemoryCache();
-        services.AddSingleton<ICacheStore, MemoryCacheStore>(); // anti gia ICacheStore prepei na baloyme ICache
-
+        services.AddSingleton<ICache, MemoryCacheStore>();
+        services.AddSingleton<ICacheStore, IpInfoCacheStore>();
         //added one time the caches for the countries 
         //services.AddSingleton<ICountriesCache, CountriesCache>();
 
@@ -34,7 +36,7 @@ public static class DependencyInjection
             c.Timeout = TimeSpan.FromSeconds(5);
         });
 
-        services.AddScoped<IIpBatchUpdate, DbIpBatchUpdate>();
+        
         services.AddScoped<IIpAddressReader, IpAddressReader>();
         services.AddScoped<IIpAdressPersistence, IpAdressPersistence>();
         services.AddScoped<IIpReportRepository, IpReportReader>();   
@@ -44,10 +46,28 @@ public static class DependencyInjection
 
         // country stores (refresh job)
         services.AddScoped<ICountryReadStore, DbCountryReadStore>();
-        services.AddScoped<ICountryBatchWriteStore, DbCountryBatchWriteStore>();
 
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(LookupIpQuery).Assembly));
-        services.AddScoped<IPipelineBehavior<LookupIpQuery, IpInfoDto>, CachingBehavior>();
+        //services.AddTransient<IRefreshIpsInfoUseCase, RefreshIpsInfoUseCase>();
+
+        //services.AddQuartz(q =>
+        //{
+        //    var jobKey = new JobKey(nameof(RefreshIpsInfoQuartzJob));
+        //    
+        //    q.AddJob<RefreshIpsInfoQuartzJob>(opts => opts.WithIdentity(jobKey));
+            
+        //    q.AddTrigger(opts => opts
+       //         .ForJob(jobKey)
+        //        .WithIdentity($"{nameof(RefreshIpsInfoQuartzJob)}-trigger")
+        //        .StartAt(DateTimeOffset.UtcNow.AddSeconds(15))
+        //        .WithSimpleSchedule(x => x
+         //           .WithIntervalInSeconds(40)
+        //            .RepeatForever()
+       //   ));
+
+       // });
+
+       // services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
+
 
         return services;
     }
