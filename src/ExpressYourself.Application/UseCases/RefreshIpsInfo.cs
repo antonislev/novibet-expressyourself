@@ -31,12 +31,7 @@ public class RefreshIpsInfoUseCase : IRefreshIpsInfoUseCase
 
         while ((dbIpBatch = await _dbIpsReader.FetchPageAsync(page++, PageSize, ct)).Count > 0)
         {
-            try{
-                updatedSum += await _ipBatchRefresher.ProcessBatchAsync(dbIpBatch , ct);
-            }catch(Exception e)
-            {
-                _log.LogError(e.Message);
-            }
+            updatedSum += await _ipBatchRefresher.ProcessBatchAsync(dbIpBatch , ct);
         }
         _log.LogInformation("RefreshIpsInfoJob: {Count} Ips updated", updatedSum);
     }

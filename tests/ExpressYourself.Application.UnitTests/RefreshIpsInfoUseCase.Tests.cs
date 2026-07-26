@@ -76,23 +76,6 @@ public class RefreshIpsInfoUseCaseTests
     }
 
     [Fact]
-    public async Task ExecuteAsync__RefresherThrowsOnFirstBatch__StillProcessesRemainingBatches()
-    {
-        var failing = new List<Ip> { AnIp("1.1.1.1") };
-        var succeeding = new List<Ip> { AnIp("2.2.2.2") };
-        SetupPages(failing, succeeding);
-
-        _mockRefresher.Setup(x => x.ProcessBatchAsync(failing, It.IsAny<CancellationToken>()))
-            .ThrowsAsync(new InvalidOperationException("ip2c unreachable"));
-        _mockRefresher.Setup(x => x.ProcessBatchAsync(succeeding, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(1);
-
-        await _useCase.ExecuteAsync(CancellationToken.None);
-
-        _mockRefresher.Verify(x => x.ProcessBatchAsync(succeeding, It.IsAny<CancellationToken>()), Times.Once());
-    }
-
-    [Fact]
     public async Task ExecuteAsync__WhenCalled__ForwardsCancellationTokenToCollaborators()
     {
         using var cts = new CancellationTokenSource();
