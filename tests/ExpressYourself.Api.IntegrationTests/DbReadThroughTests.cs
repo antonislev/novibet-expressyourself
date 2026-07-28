@@ -29,8 +29,7 @@ public class DbReadThroughTests : IClassFixture<ApiFactory>
         Assert.True(first.StatusCode == HttpStatusCode.OK, firstBody);
         Assert.Equal(start + 1, _factory.Ip2c.Calls);
 
-        // σβήνουμε ΜΟΝΟ το cache → η 2η κλήση δεν μπορεί να έρθει από cache
-        _factory.Services.GetRequiredService<ICacheStore>().Evict(ip);
+        
 
         // 2η: cache miss → DB HIT (το ip2c ΔΕΝ ξανακαλείται)
         var second = await _client.GetAsync($"/api/ips/{ip}");

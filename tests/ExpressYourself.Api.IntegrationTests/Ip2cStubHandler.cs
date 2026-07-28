@@ -15,6 +15,7 @@ public sealed class Ip2cStubHandler : HttpMessageHandler
         var body = ip switch
         {
             "8.8.8.8" => "1;US;USA;United States",  // found   → 200
+            "203.0.113.7" => "1;GR;GRC;Greece",     // found   → persisted, 2nd call from DB
             "10.0.0.1" => "2;;;",                    // unknown → 404
             "1.2.3.4" => "0;;;",                    // status 0 → 502
             _ => "2;;;",

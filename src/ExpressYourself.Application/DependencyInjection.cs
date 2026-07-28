@@ -24,8 +24,6 @@ public static class DependencyInjection
 
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
 
-        // Closed behavior: caching ΜΟΝΟ only gia LookupIpQuery
-        services.AddScoped<IPipelineBehavior<LookupIpQuery, IpInfoDto>, CachingBehavior>();
         services.AddScoped<IIpBatchRefresher , IpBatchRefresher>(); 
 
 
