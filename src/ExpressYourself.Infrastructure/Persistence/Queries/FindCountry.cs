@@ -11,5 +11,5 @@ public class DbCountryFinder : ICountryFinder
     public DbCountryFinder(ExpressYourselfDbContext db) => _db = db;
 
     public async Task<Country?> FindByCodeAsync(CountryTwoLetterCode code, CancellationToken ct)
-        => await _db.Countries.FirstOrDefaultAsync(c => c.TwoLetterCode == code, ct);
+        => await _db.Countries.AsNoTracking().FirstOrDefaultAsync(c => c.TwoLetterCode == code, ct);
 }

@@ -1,6 +1,7 @@
 using Autofac;
 using ExpressYourself.Application.Abstractions;
 using ExpressYourself.Infrastructure.Caching;
+using ExpressYourself.Infrastructure.Persistence;
 using ExpressYourself.Infrastructure.Persistence.Commands;
 using ExpressYourself.Infrastructure.Persistence.Jobs;
 using ExpressYourself.Infrastructure.Persistence.Queries;
@@ -12,6 +13,16 @@ public class InfrastructureModule : Module
         builder.RegisterType<CountriesCache>()
                .As<ICountriesCache>()
                .SingleInstance();
+
+        builder.RegisterType<IpAddressReader>()
+               .As<IIpAddressReader>()
+               .InstancePerLifetimeScope();
+        builder.RegisterDecorator<CachedIpAddressReader, IIpAddressReader>();
+
+        builder.RegisterType<IpAdressPersistence>()
+               .As<IIpAdressPersistence>()
+               .InstancePerLifetimeScope();
+        builder.RegisterDecorator<CachedIpPersistence, IIpAdressPersistence>();
 
         builder.RegisterType<DbCountryAddStore>()
                 .As<ICountryAddStore>()

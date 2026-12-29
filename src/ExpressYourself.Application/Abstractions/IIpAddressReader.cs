@@ -4,5 +4,5 @@ namespace ExpressYourself.Application.Abstractions;
 
 public interface IIpAddressReader
 {
-    Task<IpInfoDto?> FindAsync(string address, CancellationToken ct);
+    Task<IpRecordDto?> FindAsync(string address, CancellationToken ct);
 }

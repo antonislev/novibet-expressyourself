@@ -20,12 +20,9 @@ public static class DependencyInjection
     {
         services.AddMemoryCache();
         services.AddSingleton<ICache, MemoryCacheStore>();
-        services.AddSingleton<ICacheStore, IpInfoCacheStore>();
+        services.AddSingleton<IIpCache, IpAddressCache>();
         //added one time the caches for the countries 
         //services.AddSingleton<ICountriesCache, CountriesCache>();
-
-        //the same for the ipaddresses
-        //services.AddSingleton<IIpAddressCache, IpAddressCache>();
 
         services.AddHttpClient<IIpSource, Ip2cLookup>(c =>
         {
@@ -34,8 +31,6 @@ public static class DependencyInjection
         .AddPolicyHandler(Ip2cResiliencePolicies.Combined()); // to policy retry mas
 
         
-        services.AddScoped<IIpAddressReader, IpAddressReader>();
-        services.AddScoped<IIpAdressPersistence, IpAdressPersistence>();
         services.AddScoped<IIpReportRepository, IpReportReader>();   
         services.AddScoped<ICountryAddStore, DbCountryAddStore>();
         services.AddScoped<ICountryFinder, DbCountryFinder>();
