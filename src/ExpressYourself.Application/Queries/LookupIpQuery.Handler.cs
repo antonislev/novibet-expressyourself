@@ -15,7 +15,6 @@ public sealed class LookupIpQueryHandler : IRequestHandler<LookupIpQuery, IpInfo
     private readonly ICountryFinder _countryFinder;
     private readonly ICountryAddStore _countryAddStore;
 
-
     public LookupIpQueryHandler(
         IIpSource ip2cClient,
         IIpAdressPersistence persistence,
@@ -32,25 +31,45 @@ public sealed class LookupIpQueryHandler : IRequestHandler<LookupIpQuery, IpInfo
 
     public async Task<IpInfoDto> Handle(LookupIpQuery query, CancellationToken ct)
     {
-        var fromDb = await _ipReader.FindAsync(query.Address, ct);
-            if (fromDb is not null)
-                return fromDb;
+        var ip_querry = query.Address;
 
-        var resolved = await _ip2cClient.LookupAsync(query.Address, ct);
-
-        if (resolved.TwoLetterCode is null)
-            return resolved;
-
-        var countryId = CountryTwoLetterCode.Create(resolved.TwoLetterCode);
-        var found = await _countryFinder.FindByCodeAsync(countryId , ct);
-
-        if (found is null){
-            var newCountry = Country.CreateNewCountry(resolved.TwoLetterCode , resolved.ThreeLetterCode! , resolved.CountryName!);
-            await _countryAddStore.AddAsync(newCountry , ct);
+        var stored_ip = await _ipReader.FindAsync(ip_querry, ct);
+        if (stored_ip is not null)
+        {
+            var stored_country = stored_ip.CountryCode is { } code
+                ? await _countryFinder.FindByCodeAsync(code, ct)
+                : null;
+            return ToDto(ip_querry, stored_country);
         }
 
-        var newIP = Ip.CreateNewIp(resolved.Address , countryId);
-        await _persistence.Persist(newIP , ct);
-        return resolved;
+        var resolved_ip = await _ip2cClient.LookupAsync(ip_querry, ct);
+
+        if (resolved_ip.TwoLetterCode is null)
+        {
+            // Saved without a country; the refresh job fills it in once ip2c knows it.
+            await _persistence.Persist(Ip.CreateNewIp(ip_querry, null), ct);
+            return resolved_ip;
+        }
+
+        var country_id = CountryTwoLetterCode.Create(resolved_ip.TwoLetterCode);
+        var country = await _countryFinder.FindByCodeAsync(country_id, ct);
+
+        if (country is null)
+        {
+            country = Country.CreateNewCountry(resolved_ip.TwoLetterCode, resolved_ip.ThreeLetterCode!, resolved_ip.CountryName!);
+            await _countryAddStore.AddAsync(country, ct);
+        }
+
+        var new_ip = Ip.CreateNewIp(resolved_ip.Address, country_id);
+        await _persistence.Persist(new_ip, ct);
+        return ToDto(ip_querry, country);
     }
+
+    private static IpInfoDto ToDto(string address, Country? country)
+        => country is null
+            ? new IpInfoDto(address, null, null, null)
+            : new IpInfoDto(address,
+                country.TwoLetterCode.ToString(),
+                country.ThreeLetterCode.ToString(),
+                country.CountryName);
 }
