@@ -6,9 +6,9 @@ namespace ExpressYourself.Infrastructure.Persistence.Jobs
     public class CachedIpBatchUpdate : IIpBatchUpdate
     {
         private readonly IIpBatchUpdate _inner;
-        private readonly ICacheStore _cache;
+        private readonly IIpCache _cache;
 
-        public CachedIpBatchUpdate(IIpBatchUpdate inner, ICacheStore cache)
+        public CachedIpBatchUpdate(IIpBatchUpdate inner, IIpCache cache)
         {
             _inner = inner;
             _cache = cache;
